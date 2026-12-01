@@ -14,9 +14,10 @@ Two standing rules:
 - Contact: https://km-it-ops.github.io/#contact (Web3Forms form; no public email or phone)
 - GitHub: https://github.com/KM-it-ops
 - LinkedIn: https://www.linkedin.com/in/mahmoud-al-kurdi-it/
-- Headline: Junior Security Analyst | Security Operations | IT Risk
+- Interactive Portfolio: https://km-security-portfolio.vercel.app
+- Headline: IT Support & Junior Security Analyst | Security Operations | IT Risk
 - Available: Available for full-time roles
-- Targets: Junior Security Analyst, Security Operations, Vulnerability Management, IT Risk
+- Targets: IT Support / Service Desk, Junior Security Analyst, Security Operations, Vulnerability Management, IT Risk
 
 ## Credentials
 
@@ -24,6 +25,7 @@ Two standing rules:
 - B.S. in Information Technologies, Cybersecurity concentration, Southern New Hampshire University.
 - Completed Dec 2025. Conferred Jan 1, 2026.
 - Summa Cum Laude, 3.96 GPA, Alpha Sigma Lambda (Sigma Psi).
+- Languages: English (Native/Bilingual), Arabic (Native/Bilingual).
 
 ## Experience
 

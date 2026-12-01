@@ -63,6 +63,7 @@ function Cta({ message = true }: { message?: boolean }) {
       {message ? <a className="btn" href={MESSAGE_HREF}>Message</a> : null}
       <a className="btn" href={PERSON.github}>GitHub</a>
       <a className="btn" href={PERSON.linkedin}>LinkedIn</a>
+      <a className="btn" href={PERSON.interactivePortfolio} target="_blank" rel="noreferrer">Interactive Portfolio</a>
     </div>
   )
 }
@@ -108,6 +109,7 @@ function Cover() {
           <dl className="tb">
             <div className="tb-row"><dt className="lbl">Credential</dt><dd>{CREDENTIALS.secPlus}<span className="sub">{CREDENTIALS.secPlusDates}</span></dd></div>
             <div className="tb-row"><dt className="lbl">Degree</dt><dd>{CREDENTIALS.degree}<span className="sub">{CREDENTIALS.degreeDates}</span><span className="sub">{CREDENTIALS.honors}</span></dd></div>
+            <div className="tb-row"><dt className="lbl">Languages</dt><dd>{CREDENTIALS.languages}</dd></div>
             <div className="tb-row"><dt className="lbl">Background</dt><dd>{aa.title}, {aa.org}<span className="sub">{aa.dates} · {aa.loc}</span></dd></div>
             <div className="tb-row tb-warn"><dt className="lbl">{HIRE_BRIEF[2].label}</dt><dd>{HIRE_BRIEF[2].text}</dd></div>
             <div className="tb-row tb-half"><dt className="lbl">Location</dt><dd>{where}</dd></div>

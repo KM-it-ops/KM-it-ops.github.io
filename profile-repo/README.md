@@ -45,6 +45,7 @@ The repos below are the part you can actually check. Clone them, run them, read 
 ## Connect
 
 - **Portfolio:** [km-it-ops.github.io](https://km-it-ops.github.io/)
+- **Interactive Portfolio:** [km-security-portfolio.vercel.app](https://km-security-portfolio.vercel.app)
 - **Resume:** [km-it-ops.github.io/resume.html](https://km-it-ops.github.io/resume.html) · [PDF](https://km-it-ops.github.io/Mahmoud_Al_Kurdi_Resume.pdf)
 - **LinkedIn:** [mahmoud-al-kurdi-it](https://www.linkedin.com/in/mahmoud-al-kurdi-it/)
 - **Contact:** [contact form](https://km-it-ops.github.io/#contact)

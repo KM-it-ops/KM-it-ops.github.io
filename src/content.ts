@@ -16,6 +16,7 @@ export const LINKS = {
   github: 'https://github.com/KM-it-ops',
   linkedin: 'https://www.linkedin.com/in/mahmoud-al-kurdi-it/',
   site: 'https://km-it-ops.github.io/',
+  interactivePortfolio: 'https://km-security-portfolio.vercel.app',
 } as const
 
 export const PERSON = {
@@ -25,9 +26,11 @@ export const PERSON = {
   contactUrl: 'https://km-it-ops.github.io/#contact',
   github: LINKS.github,
   linkedin: LINKS.linkedin,
-  role: 'Junior Security Analyst | Security Operations | IT Risk',
+  interactivePortfolio: LINKS.interactivePortfolio,
+  role: 'IT Support & Junior Security Analyst | Security Operations | IT Risk',
   available: 'Available for full-time roles',
   targets: [
+    'IT Support / Service Desk',
     'Junior Security Analyst',
     'Security Operations',
     'Vulnerability Management',
@@ -50,7 +53,7 @@ export const THROUGHLINE = {
     'Proofhouse is my main engineering side project. It shows I can design, test, and ship software. My coursework labs are labeled as labs. Where I only have classroom exposure to a tool, I say so rather than dress it up as experience.',
   ],
   seeking:
-    'Looking for a full-time Tier-1 SOC or junior security analyst role, or a security operations, vulnerability management, or IT risk / GRC seat, in Charlotte or remote.',
+    'Looking for a full-time IT Support / Service Desk, Tier-1 SOC, or junior security analyst role, or a security operations, vulnerability management, or IT risk / GRC seat, in Charlotte or remote.',
 } as const
 
 export const HIRE_BRIEF = [
@@ -77,6 +80,7 @@ export const CREDENTIALS = {
   honors: 'Summa Cum Laude · 3.96 GPA · Alpha Sigma Lambda (Sigma Psi)',
   gpa: '3.96',
   honorsShort: 'Summa Cum Laude',
+  languages: 'English · Arabic (Native / Bilingual)',
 } as const
 
 export type SkillBand = {
