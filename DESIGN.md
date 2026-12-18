@@ -1,49 +1,41 @@
-# DESIGN — Noir Spotlight + Orb Seal
+# DESIGN — Blueprint drawing set
 
-**Lane:** hire-first personal site · Junior Security Analyst / SecOps / IT Risk  
-**Live (draft branch):** PR #12 · preview `npx vite preview --port 4176`  
+**Lane:** hire-first personal site · Junior Security Analyst (Tier-1 SOC) / IT Support · Service Desk
+**Live:** <https://km-it-ops.github.io/>
 **Content SoT:** [`content/BRIEF.md`](content/BRIEF.md) · [`src/content.ts`](src/content.ts)
 
 ## Direction
 
-Dark cinematic shell with gold accents and italic/serif display. Signature asset: **Orb Seal** (CSS/SVG only — no R3F). Hero Orb is large, then snaps into the sticky nav on scroll. `prefers-reduced-motion` = snap (no half-morph transitions).
+A technical drawing set: five sheets on blueprint paper (dark) or light paper. The theme carries the
+identity; the content stays scannable and claims-first. No interactive diagrams — the evidence is the
+content, not the interface.
 
-## Hierarchy (above the fold)
+| Sheet | Title | Job |
+| --- | --- | --- |
+| 01 | Cover | Who, the two target roles, Resume / Message / GitHub / LinkedIn, featured repo, title block (Security+, degree, languages, "What I won't claim"). No career-history block. |
+| 02 | Skills | "Skills, with receipts": four bands grouped by how each skill was used — Project, Hands-on lab, Academic writing, Exposure — each with proof and a link. |
+| 03 | Projects | Six cards in a 3 / 2 / 1-column grid: five public security projects (log anomaly detection marked Start here) and Proofhouse. One compact "Also public" line lists the two reference playbooks and the client site. Bonus demos link sits here, once. |
+| 04 | Labs | Detail A case file (CYB-210) with problem / method / evidence / result / hire signal, plus the lab schedule table. |
+| 05 | Path | "Eight years of regulated ops, then cybersecurity": two short paragraphs, What I want / What I bring, scaled experience timeline, three roles, contact form. |
 
-1. Available eyebrow  
-2. **Mahmoud Al Kurdi**  
-3. **Junior Security Analyst** role (ink, strong 700) — wins the eye over name size  
-4. **Proof strip** — log anomaly detection, cloneable, View repo →  
-5. Seeking line + CTAs (Resume gold-fill primary; Email secondary ghost; LinkedIn/GitHub tertiary)  
-6. Cred chips including **8 yrs AA · not SIEM**  
+## Copy rules
 
-Hire glance (want / bring / won’t) sits **below the fold**, after selected work.
-
-## Featured order
-
-Log anomaly (lead) → phishing → VulnTrack. Proofhouse lives under Also shipping (SIDE_PROJECTS).
+- Lead with the target role (Junior Security Analyst · IT Support / Service Desk). Ramp Agent / Crew
+  Chief is evidence on Sheet 05, never the hero.
+- One disclaimer on the page: "What I won't claim" in the Cover title block. Everything else states what
+  a thing is, not what it isn't.
+- Exposure is only for coursework-only skills. Built public repos are Project; lab work is Hands-on lab.
+- Contact is the Web3Forms form. No public email or phone (see BRIEF).
 
 ## Tokens
 
-```css
---noir-bg: #050505;
---noir-ink: #f4efe6;
---noir-muted: #9a9388;
---noir-gold: #d4af37;
---noir-serif: "Playfair Display";
---noir-mono: "JetBrains Mono";
---noir-sans: "Figtree";
---noir-body: 17px; /* readable floor */
---noir-ui-min: 15px;
-```
-
-## Nav / SEO
-
-- Brand: **Mahmoud Al Kurdi** (xs: **M. Al Kurdi**), mark: **MAK**  
-- Title / OG / Twitter / JSON-LD Person: Mahmoud Al Kurdi, no alternate name  
+`src/blueprint/blueprint.css` — `--page`, `--sheet`, `--panel`, `--line`, `--text`, `--muted`, `--cyan`,
+`--amber`, `--cta-bg/fg`, `--wire`, `--focus` for dark; `[data-theme="light"]` and
+`@media (prefers-color-scheme: light)` for paper. Fonts: Unbounded (display), Red Hat Text (body),
+Roboto Mono (labels), self-hosted, OFL.
 
 ## Deploy
 
-- Vite `base: '/'`, `build.outDir: 'docs'`
-- Gate: `npm run build` → `npx vite preview --port 4176` before push  
-- **Do not merge to `main` / GitHub Pages until signed off**
+- `npm run build` → `tsc --noEmit`, `vite build` to `docs/`, then `scripts/prerender.mjs`
+- Gate: `npm run preview` → QA the built page before committing the rebuilt `docs/`
+- Commit rebuilt `docs/`; push to `main`; `.github/workflows/pages.yml` deploys `docs/` as-is

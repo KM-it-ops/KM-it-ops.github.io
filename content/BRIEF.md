@@ -14,10 +14,10 @@ Two standing rules:
 - Contact: https://km-it-ops.github.io/#contact (Web3Forms form; no public email or phone)
 - GitHub: https://github.com/KM-it-ops
 - LinkedIn: https://www.linkedin.com/in/mahmoud-al-kurdi-it/
-- Interactive Portfolio: https://km-security-portfolio.vercel.app
-- Headline: IT Support & Junior Security Analyst | Security Operations | IT Risk
+- Interactive Portfolio: https://km-security-portfolio.vercel.app (linked once on the Projects sheet as "clickable demos")
+- Headline: Junior Security Analyst · IT Support / Service Desk
 - Available: Available for full-time roles
-- Targets: IT Support / Service Desk, Junior Security Analyst, Security Operations, Vulnerability Management, IT Risk
+- Targets (two lanes only): Junior Security Analyst (Tier-1 SOC), IT Support / Service Desk
 
 ## Credentials
 
@@ -61,8 +61,8 @@ Hands-on proof from the degree. Each one is labeled as a lab on the site.
 
 ## Side projects
 
-1. **AgentForge.** https://github.com/KM-it-ops/AgentForge
-   Config framework for agentic coding assistants, with adapters for several hosts.
+1. **AgentForge (archived).** https://github.com/KM-it-ops/AgentForge
+   Config framework for agentic coding assistants. Archived; its ideas moved into Proofhouse. Not listed on the site.
 2. **OFG Dairy Site.** https://ofg-sites.vercel.app/
    Small client-facing site for a dairy business.
 
@@ -72,7 +72,7 @@ Hands-on proof from the degree. Each one is labeled as a lab on the site.
 
 ## Ethos
 
-Every claim maps to a course write-up, a credential, or a public repo. Hands-on work and classroom exposure are labeled differently. New graduate voice, first person, no padding. Regulated-ops habits are described as habits, never as enterprise SIEM tenure.
+Every claim maps to a course write-up, a credential, or a public repo. Skills are grouped by how they were used: Project (built, tested, public), Hands-on lab, Academic writing, Exposure (coursework only). New graduate voice, first person, no padding. Regulated-ops habits are described as habits, never as enterprise SIEM tenure.
 
 ## Resume
 

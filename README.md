@@ -1,8 +1,8 @@
 # Mahmoud Al Kurdi Portfolio
 
-Portfolio for a **Junior Security Analyst | Security Operations | IT Risk** job search. B.S. in Information Technologies, Cybersecurity concentration, summa cum laude, SNHU · CompTIA Security+.
+Portfolio for a **Junior Security Analyst · IT Support / Service Desk** job search. B.S. in Information Technologies, Cybersecurity concentration, summa cum laude, SNHU · CompTIA Security+.
 
-**Design:** A blueprint drawing set with five sheets (Cover, Schematic, Assembly, Details, Path) on light or dark paper. The HTML is prerendered, `src/blueprint/enhance.ts` adds interaction after load, and `prefers-reduced-motion` is honoured. Copy lives in [`src/content.ts`](src/content.ts) and [`content/BRIEF.md`](content/BRIEF.md).
+**Design:** A blueprint drawing set with five sheets (Cover, Skills, Projects, Labs, Path) on light or dark paper. The HTML is prerendered, `src/blueprint/enhance.ts` adds the theme toggle, sheet reveal, crosshair, and contact form after load, and `prefers-reduced-motion` is honoured. Copy lives in [`src/content.ts`](src/content.ts) and [`content/BRIEF.md`](content/BRIEF.md).
 
 ## Live
 

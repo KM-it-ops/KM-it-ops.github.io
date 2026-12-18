@@ -1,14 +1,10 @@
 /** BRIEF facts only. See ../content/BRIEF.md */
 
 /*
- * Blueprint Schematic view (src/blueprint/): presentation-only labels that are NOT content claims.
- * Sheet names/numbers (Cover, General arrangement, Schematic, Exploded assembly, Details + labs,
- * Path + contact, Sheet 0N / 05), zone letters (1–6, A–D), "Title block",
- * "Revision block · career milestones", "Drawn by", "Explode view", "Open all parts",
- * "Detail callout", "Connects to (n)", "Scale 1:1 · not to be scaled", "Start here · public repo",
- * "Experience, to scale", "General notes · how I work", "Lab schedule", "Pinned",
- * "Skills → evidence → lanes", "Projects, exploded", "Coursework labs" (lane), and the merged lane
- * "Vulnerability management / assessment". All other copy on the page comes from this file.
+ * Blueprint view (src/blueprint/): presentation-only labels that are NOT content claims.
+ * Sheet names/numbers (Cover, Skills, Projects, Labs, Path, Sheet 0N / 05), zone letters
+ * (1–6, A–D), "Title block", "Drawn by", "Scale 1:1 · not to be scaled", "Start here · public repo",
+ * "Experience, to scale". All other copy on the page comes from this file.
  */
 
 /** Public profile URLs. LinkedIn lives in one constant so a future slug change is a one-line edit. */
@@ -27,16 +23,10 @@ export const PERSON = {
   github: LINKS.github,
   linkedin: LINKS.linkedin,
   interactivePortfolio: LINKS.interactivePortfolio,
-  role: 'IT Support & Junior Security Analyst | Security Operations | IT Risk',
+  role: 'Junior Security Analyst · IT Support / Service Desk',
   available: 'Available for full-time roles',
-  targets: [
-    'IT Support / Service Desk',
-    'Junior Security Analyst',
-    'Security Operations',
-    'Vulnerability Management',
-    'Incident Response',
-    'IT Risk / GRC',
-  ],
+  /** The two hiring lanes this site is written for. Everything else is range, not a target. */
+  targets: ['Junior Security Analyst (Tier-1 SOC)', 'IT Support / Service Desk'],
 } as const
 
 /** Web3Forms: the access key is public by design; it only lets the form send to the inbox it was issued for. */
@@ -46,24 +36,23 @@ export const CONTACT_FORM = {
 } as const
 
 export const THROUGHLINE = {
-  title: 'Ramp Agent, then Crew Chief, Fleet Service Agent',
+  title: 'Eight years of regulated ops, then cybersecurity',
   body: [
-    'I spent eight years at American Airlines (Mar 2015 to Nov 2023) in federally regulated aviation operations: Ramp Agent first (2015 to 2017), then Crew Chief, Fleet Service Agent for six years (2017 to 2023). It was an operations role, not a security role. The work ran on CBP-badged identity checks, access control, and documentation that had to hold up to inspection, where a sloppy write-up had real consequences.',
-    'After that, while working logistics jobs, I finished a B.S. in Information Technologies, Cybersecurity concentration, at SNHU, Summa Cum Laude with a 3.96 GPA, and earned CompTIA Security+. I have published security projects you can clone: a log anomaly detector, a phishing classifier, a vulnerability tracker, a benchmark for MITRE ATT&CK mapping (ATT&CK is a public catalog of attacker techniques), and SniffOutPro, a local vulnerability-assessment app.',
-    'Proofhouse is my main engineering side project. It shows I can design, test, and ship software. My coursework labs are labeled as labs. Where I only have classroom exposure to a tool, I say so rather than dress it up as experience.',
+    'Eight years at American Airlines (Mar 2015–Nov 2023) in federally regulated aviation operations: Ramp Agent, then Crew Chief, Fleet Service Agent. I was cleared by U.S. Customs and Border Protection to handle live international flights and worked to FAA, OSHA, IATA, and CBP requirements, where identity validation, access control, and inspection-ready documentation were the daily job.',
+    'While working logistics jobs, I finished a B.S. in Information Technologies, Cybersecurity concentration, at SNHU — Summa Cum Laude, 3.96 GPA — earned CompTIA Security+, and built the public projects above. Proofhouse is my main engineering side project.',
   ],
   seeking:
-    'Looking for a full-time IT Support / Service Desk, Tier-1 SOC, or junior security analyst role, or a security operations, vulnerability management, or IT risk / GRC seat, in Charlotte or remote.',
+    'Open to full-time junior security analyst (Tier-1 SOC) and IT support / service desk roles in Charlotte or remote.',
 } as const
 
 export const HIRE_BRIEF = [
   {
     label: 'What I want',
-    text: 'A Tier-1 SOC or junior security analyst seat (or VM / IT risk) where I triage alerts, document, and learn the stack from the inside.',
+    text: 'A Tier-1 SOC or junior security analyst seat, or an IT support / service desk role, where I triage alerts, document clearly, and learn the stack from the inside.',
   },
   {
     label: 'What I bring',
-    text: 'Eight years of regulated-ops habits, Security+, a 3.96 Summa finish, and public detection and VM projects you can clone and run.',
+    text: 'Eight years of regulated-ops habits, Security+, a 3.96 Summa finish, and public detection and vulnerability projects you can clone and run.',
   },
   {
     label: 'What I won\'t claim',
@@ -83,62 +72,6 @@ export const CREDENTIALS = {
   languages: 'English · Arabic (Native / Bilingual)',
 } as const
 
-export type SkillBand = {
-  tier: 'Hands-on lab' | 'Academic writing' | 'Exposure'
-  items: { name: string; proof: string }[]
-}
-
-export const SKILL_BANDS: SkillBand[] = [
-  {
-    tier: 'Hands-on lab',
-    items: [
-      { name: 'Network troubleshooting', proof: 'Packet Tracer ping loss, retest, and a WLAN/DHCP/VLAN config scavenger' },
-      { name: 'Windows GPO hardening', proof: 'Six settings applied in GNS3, each with its policy path and registry key' },
-      { name: 'MySQL / SQL', proof: 'ERD to schema, synthetic load, analytical queries, and a Docker demo' },
-    ],
-  },
-  {
-    tier: 'Academic writing',
-    items: [
-      { name: 'Incident analysis (CIA / NIST)', proof: 'Payroll integrity brief arguing for least privilege and defense in depth' },
-      { name: 'IAM / CIS Controls', proof: 'CIS 5/6/14 mapped to a HIPAA-aligned SLA for stakeholders' },
-      { name: 'Threat modeling', proof: 'Comparative attacker models and a Bluetooth CVE case (academic)' },
-      { name: 'Cloud BCDR planning', proof: 'Academic ops plan with RTO/RPO targets, DR drills, and vendor tiers' },
-    ],
-  },
-  {
-    tier: 'Exposure',
-    items: [
-      { name: 'SIEM (coursework)', proof: 'SIEM concepts and vocabulary from coursework, not production tenure' },
-      { name: 'Python security tooling', proof: 'Log anomaly detector, phishing classifier, and Flask vuln tracker, all public' },
-      { name: 'Vulnerability scanning', proof: 'Nmap-based authorized scans in SniffOutPro (my own machine or a built-in lab sample), not enterprise scanner tenure' },
-    ],
-  },
-]
-
-export const OPERATING = [
-  {
-    title: 'Retest before you close',
-    source: 'CYB-210 Packet Tracer',
-    body: 'The first ping dropped a packet. Instead of calling it a pass or a fail, I repeated the test, compared host pairs, and wrote up both the anomaly and the recovery. That is the same habit a junior analyst needs before closing a ticket.',
-  },
-  {
-    title: 'Map intent to the real control',
-    source: 'CYB-220 GPO lab',
-    body: 'The lab gave me hardening outcomes with no click-paths. I used the Microsoft policy reference to find the User versus Machine locations and the registry keys behind each setting, then verified every change in the guest.',
-  },
-  {
-    title: 'Name the broken property first',
-    source: 'CYB-200 incident brief',
-    body: 'On a payroll abuse scenario I argued that integrity was the CIA property under attack, then chose least privilege and defense in depth as the controls. Not a shopping list of tools.',
-  },
-  {
-    title: 'Brief stakeholders without watering down controls',
-    source: 'CYB-260 CIS / HIPAA',
-    body: 'I tied CIS Controls 5, 6, and 14 to SLA language a business reader could sign, and added an ethics appendix that refused "anonymized is fine" as a shortcut.',
-  },
-] as const
-
 export const EXPERIENCE = [
   {
     title: 'Ramp Agent, then Crew Chief, Fleet Service Agent',
@@ -146,7 +79,7 @@ export const EXPERIENCE = [
     loc: 'Charlotte, NC',
     dates: 'Mar 2015–Nov 2023',
     detail:
-      'Ramp Agent from Mar 2015 to 2017, then Crew Chief, Fleet Service Agent from 2017 to Nov 2023, leading a team of 3 to 9 agents and handling up to 5 flights per 8-hour shift (3.5 on average). Cleared by U.S. Customs and Border Protection to handle live inbound and outbound international flights. Caught security and dangerous-goods discrepancies on international flights. Worked under FAA, OSHA, IATA, and CBP requirements with recurrent incident-response and safety and security training: daily identity validation, access control, and documentation that had to hold up to inspection.',
+      'Ramp Agent from Mar 2015 to 2017, then Crew Chief, Fleet Service Agent from 2017 to Nov 2023, leading a team of 3 to 9 agents. Cleared by U.S. Customs and Border Protection to handle live international flights. Caught security and dangerous-goods discrepancies, and documented identity checks, access control, and clearances to FAA, OSHA, IATA, and CBP inspection standards.',
     transfer: [
       'Ticket-quality documentation under inspection pressure',
       'Identity validation and access control habits',
@@ -171,6 +104,86 @@ export const EXPERIENCE = [
     transfer: ['Prioritization under pressure', 'Customer-facing problem solving'],
   },
 ] as const
+
+export type SkillBand = {
+  tier: 'Project' | 'Hands-on lab' | 'Academic writing' | 'Exposure'
+  blurb: string
+  items: { name: string; proof: string; links?: { label: string; href: string }[] }[]
+}
+
+const REPO = {
+  logdetect: 'https://github.com/KM-it-ops/security-log-anomaly-detection',
+  phishing: 'https://github.com/KM-it-ops/phishing-email-classifier',
+  vulntrack: 'https://github.com/KM-it-ops/Vulnerability-Management-Mini-Program',
+  sniffoutpro: 'https://github.com/KM-it-ops/Sniffoutpro',
+} as const
+
+export const SKILL_BANDS: SkillBand[] = [
+  {
+    tier: 'Project',
+    blurb: 'Built, tested, and public',
+    items: [
+      {
+        name: 'Python security tooling',
+        proof: 'Log anomaly detector, phishing classifier, and Flask vulnerability tracker',
+        links: [
+          { label: 'Log anomaly detection', href: REPO.logdetect },
+          { label: 'Phishing classifier', href: REPO.phishing },
+          { label: 'VulnTrack', href: REPO.vulntrack },
+        ],
+      },
+      {
+        name: 'Vulnerability scanning',
+        proof: 'Authorized Nmap scans in SniffOutPro, on my machine or a built-in lab sample',
+        links: [{ label: 'SniffOutPro', href: REPO.sniffoutpro }],
+      },
+    ],
+  },
+  {
+    tier: 'Hands-on lab',
+    blurb: 'Configured and verified in a lab',
+    items: [
+      {
+        name: 'Network troubleshooting',
+        proof: 'Packet Tracer ping loss, retest, and a WLAN/DHCP/VLAN config scavenger',
+        links: [{ label: 'CYB-210 case file', href: '#detail-a' }],
+      },
+      {
+        name: 'Windows GPO hardening',
+        proof: 'Six settings applied in GNS3, each with its policy path and registry key',
+        links: [{ label: 'CYB-220 lab', href: '#lab-cyb-220' }],
+      },
+      {
+        name: 'MySQL / SQL',
+        proof: 'ERD to schema, synthetic load, analytical queries, and a Docker demo',
+        links: [{ label: 'DAD-220 lab', href: '#lab-dad-220' }],
+      },
+    ],
+  },
+  {
+    tier: 'Academic writing',
+    blurb: 'Written analysis and briefs',
+    items: [
+      { name: 'Incident analysis (CIA / NIST)', proof: 'Payroll integrity brief arguing for least privilege and defense in depth' },
+      {
+        name: 'IAM / CIS Controls',
+        proof: 'CIS 5/6/14 mapped to a HIPAA-aligned SLA for stakeholders',
+        links: [{ label: 'CYB-260 lab', href: '#lab-cyb-260' }],
+      },
+      {
+        name: 'Threat modeling',
+        proof: 'Comparative attacker models and a Bluetooth CVE case',
+        links: [{ label: 'CYB-250 lab', href: '#lab-cyb-250' }],
+      },
+      { name: 'Cloud BCDR planning', proof: 'Ops plan with RTO/RPO targets, DR drills, and vendor tiers' },
+    ],
+  },
+  {
+    tier: 'Exposure',
+    blurb: 'Coursework coverage only',
+    items: [{ name: 'SIEM (coursework)', proof: 'SIEM concepts and vocabulary from coursework' }],
+  },
+]
 
 export type CaseFile = {
   id: string
@@ -228,7 +241,7 @@ export const CASE_FILES: CaseFile[] = [
     result:
       'A complete checklist showing that a hardening requirement can be turned into concrete GPO and registry controls.',
     hireSignal:
-      'Desktop support and baseline hardening skill. Not a claim of managing GPMC across an enterprise fleet.',
+      'Desktop support and baseline hardening: turning a hardening requirement into a concrete GPO and registry control.',
   },
   {
     id: 'dad-220',
@@ -269,24 +282,17 @@ export const CASE_FILES: CaseFile[] = [
     name: 'Bluetooth headset security strategy',
     bestFor: 'Threat modeling',
     problem:
-      'A mid-sized manufacturer needed a defensive strategy for its Bluetooth headset system against MitM and malware risk. Academic case, not a client engagement.',
+      'A mid-sized manufacturer needed a defensive strategy for its Bluetooth headset system against MitM and malware risk.',
     method: [
       'Built comparative threat models (Sony, OPM, Target; banking MitM; Bluetooth CVE-2018-5383)',
       'Combined awareness training, VPN-encrypted paths (IPSec/SSL with an AES/RSA discussion), and EDR monitoring',
       'Mapped each impact to a CIA objective',
     ],
-    evidence: ['case-study.md: architecture, threat tables, strategy', 'Explicit "not a pen test" banner'],
+    evidence: ['case-study.md: architecture, threat tables, strategy'],
     result: 'A coherent defensive strategy with adversarial framing and honest scope limits.',
-    hireSignal: 'Threat-modeling practice for analyst interviews, without pretending to a live exploit portfolio.',
+    hireSignal: 'Threat-modeling practice for analyst interviews.',
   },
 ]
-
-export const LABS = CASE_FILES.map((c) => ({
-  course: c.course,
-  name: c.name,
-  line: c.problem,
-  bestFor: c.bestFor,
-}))
 
 export type FeaturedProject = {
   id: string
@@ -303,36 +309,36 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: 'logdetect',
     name: 'Log anomaly detection',
     tag: 'Security operations',
-    line: 'A rule-based and statistical detector for brute force, port scans, off-hours file access, and privilege escalation. Writes severity-ranked JSON alerts you can hand to anything downstream. Clone it and run it.',
-    href: 'https://github.com/KM-it-ops/security-log-anomaly-detection',
+    line: 'Rule-based and statistical detector for brute force, port scans, off-hours file access, and privilege escalation. Writes severity-ranked JSON alerts you can hand to anything downstream. Clone it and run it.',
+    href: REPO.logdetect,
     favorite: true,
   },
   {
     id: 'phishing',
     name: 'Phishing email classifier',
     tag: 'Detection',
-    line: 'Pulls URL, PII, and typosquat features out of email text, adds TF-IDF, and trains a Random Forest. The train/test split and cross-validation are in the repo, not just the headline number.',
-    href: 'https://github.com/KM-it-ops/phishing-email-classifier',
+    line: 'Pulls URL, PII, and typosquat features out of email text, adds TF-IDF, and trains a Random Forest. The train/test split and cross-validation are in the repo.',
+    href: REPO.phishing,
   },
   {
     id: 'vulntrack',
     name: 'VulnTrack dashboard',
     tag: 'Vulnerability management',
     line: 'A Flask and SQLite tracker with severity KPIs, a status workflow, and a small REST API. The ticket pattern VM teams live in, at a size one person can read end to end.',
-    href: 'https://github.com/KM-it-ops/Vulnerability-Management-Mini-Program',
+    href: REPO.vulntrack,
   },
   {
     id: 'sniffoutpro',
     name: 'SniffOutPro',
     tag: 'Vulnerability assessment',
-    line: 'Authorized vulnerability assessment on your own computer. A desktop app runs a local scan with no account: a built-in lab sample for a safe test, or Nmap against a target you are allowed to scan. It never exploits a target. Automated tests reach 70% branch coverage (measured). Work in progress: no signed installer or hosted service yet.',
-    href: 'https://github.com/KM-it-ops/Sniffoutpro',
+    line: 'Authorized vulnerability assessment on your own computer: a built-in lab sample, or Nmap against a target you are allowed to scan. Never exploits a target. Automated tests reach 70% branch coverage (measured).',
+    href: REPO.sniffoutpro,
   },
   {
     id: 'attcklens',
     name: 'ATT&CKLens benchmark',
     tag: 'Detection / MITRE ATT&CK',
-    line: 'A defensive benchmark that scores how well AI agents map evidence to MITRE ATT&CK techniques: citing evidence, saying "no clear mapping" when that is the honest answer, suggesting detections, and ignoring hidden instructions planted in the input (prompt injection). Agents are scored against one rubric, with raw outputs and a final report in the repo.',
+    line: 'Scores how well AI agents map evidence to MITRE ATT&CK techniques: citing evidence, saying "no clear mapping" when that is the honest answer, suggesting detections, and resisting hidden prompt-injection instructions. Raw outputs and a final report are in the repo.',
     href: 'https://github.com/KM-it-ops/AgentForge-ATT-CKLens-Benchmark',
   },
 ]
@@ -352,28 +358,21 @@ export const SIDE_PROJECTS: SideProject[] = [
     id: 'proofhouse',
     name: 'Proofhouse',
     tag: 'Engineering',
-    line: 'A local command-line tool I build in Python, published on PyPI (0.10.x). You describe what you want and pick any AI model, including models on your own machine. Proofhouse builds it (a prompt, a tool, a small site or app), runs it, has a model score it, revises it, and keeps every version with its cost. Paid calls are refused if they would go over your spending limit, and an offline demo runs with no API key. A local tool, not a hosted service. Model scores are advice, not proof, and I make no benchmark claims.',
+    line: 'A local CLI on PyPI (0.10.x): describe what you want, pick any AI model (local ones included), and Proofhouse builds it, scores it, revises it, and keeps every version with its cost. Paid calls stop at your spending limit; an offline demo needs no API key.',
     href: 'https://github.com/KM-it-ops/Proofhouse',
-  },
-  {
-    id: 'agentforge',
-    name: 'AgentForge',
-    tag: 'Archived',
-    line: 'Earlier project: one settings file for AI coding assistants that generates the matching config for several tools. Archived; its ideas moved into Proofhouse.',
-    href: 'https://github.com/KM-it-ops/AgentForge',
   },
   {
     id: 'ir-playbooks',
     name: 'Incident response playbooks',
     tag: 'Incident response / docs',
-    line: 'A playbook library mapped to ISO/IEC 27035 and NIST SP 800-61 (the standard incident-handling guides). Written reference material, not a record of incidents I handled.',
+    line: 'A playbook library mapped to ISO/IEC 27035 and NIST SP 800-61, the two standard incident-handling guides.',
     href: 'https://github.com/KM-it-ops/incident-response-playbooks',
   },
   {
     id: 'cdp',
     name: 'Cyber defense playbook',
     tag: 'Threat intel / docs',
-    line: 'A defense-in-depth reference covering CISA threat-intel sharing (AIS), YARA malware-matching rules, and MITRE ATT&CK mapping. Study and reference work.',
+    line: 'A defense-in-depth reference covering CISA threat-intel sharing (AIS), YARA malware-matching rules, and MITRE ATT&CK mapping.',
     href: 'https://github.com/KM-it-ops/cyber-defense-playbook',
   },
   {
@@ -390,4 +389,4 @@ export const SIDE_PROJECTS: SideProject[] = [
 export const RESUME_PDF = '/resume.html'
 export const RESUME_LABEL = 'Resume'
 export const ETHOS =
-  'Every claim on this page maps to a course write-up, a credential, or a public repo. Hands-on work and classroom exposure are labeled differently.'
+  'Every claim here maps to a public repo, a course write-up, or a credential. Skills are grouped by how I actually used them.'
