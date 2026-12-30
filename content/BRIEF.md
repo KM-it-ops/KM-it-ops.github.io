@@ -4,7 +4,7 @@ Source of truth for every string in `src/content.ts` and the profile README. Fac
 
 Two standing rules:
 
-- No enterprise SIEM, SAST, or DAST tenure. Classroom exposure is called exposure.
+- No enterprise SIEM, SAST, or DAST tenure. Lab work is called lab work and linked to the repo; coursework is called coursework.
 - Do not link the AgentForge Pages demo (`…/AgentForge/docs/demo/` returns 404).
 
 ## Person
@@ -72,8 +72,8 @@ Hands-on proof from the degree. Each one is labeled as a lab on the site.
 
 ## Ethos
 
-Every claim maps to a course write-up, a credential, or a public repo. Skills are grouped by how they were used: Project (built, tested, public), Hands-on lab, Academic writing, Exposure (coursework only). New graduate voice, first person, no padding. Regulated-ops habits are described as habits, never as enterprise SIEM tenure.
+Every claim maps to a course write-up, a credential, or a public repo. Skills are grouped by how they were used: Project (built, tested, public), Hands-on lab, Academic writing. New graduate voice, first person, no padding. Regulated-ops habits are described as habits, never as enterprise SIEM tenure. When the Splunk/Wazuh home lab is published, add a Home lab band that links the investigations.
 
 ## Resume
 
-`/resume.html` (print-friendly). The Word original lives with the hire-plan artifacts.
+`/resume.html` (print-friendly). Two tailored PDFs: `/Mahmoud_Al_Kurdi_Resume.pdf` (SOC Analyst, 2 pages) and `/Mahmoud_Al_Kurdi_Resume_IT_Support.pdf` (IT Support / Service Desk, 1 page).

@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Unbounded";src:url("../../public/fonts/unbounded.woff2") format("woff2");font-weight:200 900}
+@font-face{font-family:"Red Hat Text";src:url("../../public/fonts/redhattext.woff2") format("woff2");font-weight:300 700}
+@font-face{font-family:"Roboto Mono";src:url("../../public/fonts/robotomono.woff2") format("woff2");font-weight:100 700}
+*{box-sizing:border-box;margin:0}
+html,body{width:1500px;height:500px;background:#071B33;color:#EEF5FF;overflow:hidden}
+.sheet{position:absolute;inset:22px;background:#0B2747;border:3px solid #7CC4F5;
+ background-image:linear-gradient(rgba(124,196,245,.16) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(124,196,245,.16) 1.5px,transparent 1.5px),linear-gradient(rgba(124,196,245,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,196,245,.07) 1px,transparent 1px);
+ background-size:125px 125px,125px 125px,25px 25px,25px 25px}
+.sheet::after{content:"";position:absolute;inset:12px;border:1.5px solid rgba(124,196,245,.35)}
+.corner{position:absolute;width:42px;height:42px;border:0 solid #FFC56B}
+.corner.tl{left:-9px;top:-9px;border-left-width:6px;border-top-width:6px}
+.corner.br{right:-9px;bottom:-9px;border-right-width:6px;border-bottom-width:6px}
+.mark{position:absolute;left:82px;top:54px;width:136px;height:84px;background:#0B2747;border:3.5px solid #7CC4F5;display:grid;place-items:center}
+.mark::after{content:"";position:absolute;inset:8px;border:2px dashed rgba(124,196,245,.55)}
+.mark span{font:800 34px/1 "Unbounded";letter-spacing:-.03em;color:#EEF5FF;position:relative}
+.mark::before{content:"";position:absolute;left:52px;right:52px;bottom:-6px;height:5px;background:#FFC56B}
+h1{position:absolute;left:76px;top:182px;font:700 106px/1.02 "Unbounded";letter-spacing:-.015em;color:#EEF5FF}
+.rule{position:absolute;left:80px;top:304px;width:150px;height:5px;background:#FFC56B}
+.role{position:absolute;left:80px;top:326px;font:600 32px/1.2 "Red Hat Text";color:#EEF5FF}
+.sub{position:absolute;left:80px;top:378px;font:400 25px/1.2 "Red Hat Text";color:#B4CBE6}
+.site{position:absolute;right:80px;top:390px;font:500 24px/1.2 "Roboto Mono";letter-spacing:.05em;color:#7FD8FF}
+.stamp{position:absolute;right:86px;top:62px;transform:rotate(-5deg);display:grid;justify-items:center;gap:4px;padding:10px 26px;border:3px solid #FFC56B;outline:2px solid #FFC56B;outline-offset:6px;background:#0B2747;color:#FFC56B}
+.stamp b{font:700 26px/1.1 "Unbounded"}
+.stamp span{font:500 17px/1 "Roboto Mono";letter-spacing:.08em;text-transform:uppercase}
+</style></head><body><div class="sheet">
+<div class="corner tl"></div><div class="corner br"></div>
+<div class="mark"><span>MAK</span></div>
+<div class="stamp"><span>CompTIA</span><b>Security+ ce</b><span>SY0-701</span></div>
+<h1>Mahmoud Al Kurdi</h1>
+<div class="rule"></div>
+<p class="role">Junior Security Analyst · IT Support / Service Desk</p>
+<p class="sub">CompTIA Security+ · B.S. IT (Cybersecurity) · Summa Cum Laude, 3.96 GPA</p>
+<p class="site">km-it-ops.github.io</p>
+</div></body></html>

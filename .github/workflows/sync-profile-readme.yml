@@ -32,17 +32,18 @@ jobs:
         run: |
           cp profile-repo/README.md profile-target/README.md
           mkdir -p profile-target/assets
-          cp profile-repo/assets/profile-banner.svg profile-target/assets/profile-banner.svg
+          cp profile-repo/assets/profile-banner.png profile-target/assets/profile-banner.png
+          rm -f profile-target/assets/profile-banner.svg profile-target/assets/github-banner-mak-1500x500.png
 
       - name: Commit and push profile README
         working-directory: profile-target
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/profile-banner.svg
+          git add -A README.md assets
           if git diff --staged --quiet; then
             echo "Profile README already up to date."
             exit 0
           fi
-          git commit -m "Sync profile README from KM-it-ops.github.io (Masked Signal brand)"
+          git commit -m "Sync profile README and banner from KM-it-ops.github.io"
           git push origin main

@@ -42,7 +42,7 @@ export const THROUGHLINE = {
     'While working logistics jobs, I finished a B.S. in Information Technologies, Cybersecurity concentration, at SNHU — Summa Cum Laude, 3.96 GPA — earned CompTIA Security+, and built the public projects above. Proofhouse is my main engineering side project.',
   ],
   seeking:
-    'Open to full-time junior security analyst (Tier-1 SOC) and IT support / service desk roles in Charlotte or remote.',
+    'Open to full-time junior security analyst (Tier-1 SOC) and IT support / service desk roles in Charlotte or remote. Open to contract-to-hire and shift work.',
 } as const
 
 export const HIRE_BRIEF = [
@@ -55,8 +55,8 @@ export const HIRE_BRIEF = [
     text: 'Eight years of regulated-ops habits, Security+, a 3.96 Summa finish, and public detection and vulnerability projects you can clone and run.',
   },
   {
-    label: 'What I won\'t claim',
-    text: 'Enterprise SIEM tenure or production detection ownership I have not done yet.',
+    label: 'How I work',
+    text: 'Retest before escalating. Document the failure, not just the pass. Show limits — synthetic data, sample size, what I did not test.',
   },
 ] as const
 
@@ -100,8 +100,8 @@ export const EXPERIENCE = [
     loc: 'Charlotte, NC',
     dates: 'Jun 2025–Aug 2026',
     detail:
-      'High-tempo logistics with route prioritization, customer exceptions, and hard time windows, alongside finishing the degree and the security portfolio.',
-    transfer: ['Prioritization under pressure', 'Customer-facing problem solving'],
+      'High-tempo logistics with route prioritization, customer exceptions, and hard time windows while finishing the degree and the security portfolio. Informed tech support for 7 fellow drivers (electric-van reset by phone, cellular signal loss, battery drain).',
+    transfer: ['Peer-level device troubleshooting', 'Prioritization under pressure', 'Customer-facing problem solving'],
   },
 ] as const
 
@@ -125,7 +125,7 @@ export const SKILL_BANDS: SkillBand[] = [
     items: [
       {
         name: 'Python security tooling',
-        proof: 'Log anomaly detector, phishing classifier, and Flask vulnerability tracker',
+        proof: 'Log anomaly detector (794 events → 10 alerts), phishing classifier (5-fold CV F1 0.997), Flask vulnerability tracker',
         links: [
           { label: 'Log anomaly detection', href: REPO.logdetect },
           { label: 'Phishing classifier', href: REPO.phishing },
@@ -177,11 +177,6 @@ export const SKILL_BANDS: SkillBand[] = [
       },
       { name: 'Cloud BCDR planning', proof: 'Ops plan with RTO/RPO targets, DR drills, and vendor tiers' },
     ],
-  },
-  {
-    tier: 'Exposure',
-    blurb: 'Coursework coverage only',
-    items: [{ name: 'SIEM (coursework)', proof: 'SIEM concepts and vocabulary from coursework' }],
   },
 ]
 
@@ -309,7 +304,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: 'logdetect',
     name: 'Log anomaly detection',
     tag: 'Security operations',
-    line: 'Rule-based and statistical detector for brute force, port scans, off-hours file access, and privilege escalation. Writes severity-ranked JSON alerts you can hand to anything downstream. Clone it and run it.',
+    line: 'Rule-based and statistical detector for brute force, port scans, off-hours file access, and privilege escalation: 794 committed synthetic events produce 10 severity-ranked JSON alerts, every planted scenario caught. Clone it and run it.',
     href: REPO.logdetect,
     favorite: true,
   },
@@ -331,14 +326,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: 'sniffoutpro',
     name: 'SniffOutPro',
     tag: 'Vulnerability assessment',
-    line: 'Authorized vulnerability assessment on your own computer: a built-in lab sample, or Nmap against a target you are allowed to scan. Never exploits a target. Automated tests reach 70% branch coverage (measured).',
+    line: 'Authorized vulnerability assessment on your own computer: a built-in lab sample, or Nmap against a target you are allowed to scan. Never exploits a target. Test suite + CI with scan-engine coverage floors (85% lines / 80% branches).',
     href: REPO.sniffoutpro,
   },
   {
     id: 'attcklens',
     name: 'ATT&CKLens benchmark',
     tag: 'Detection / MITRE ATT&CK',
-    line: 'Scores how well AI agents map evidence to MITRE ATT&CK techniques: citing evidence, saying "no clear mapping" when that is the honest answer, suggesting detections, and resisting hidden prompt-injection instructions. Raw outputs and a final report are in the repo.',
+    line: 'A reproducible benchmark of AI coding agents building the same defensive MITRE ATT&CK tool under identical specs: acceptance tests, prompt-injection challenges, a rubric, and published raw outputs plus a final report.',
     href: 'https://github.com/KM-it-ops/AgentForge-ATT-CKLens-Benchmark',
   },
 ]
