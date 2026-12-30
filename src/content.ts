@@ -103,6 +103,15 @@ export const EXPERIENCE = [
       'High-tempo logistics with route prioritization, customer exceptions, and hard time windows while finishing the degree and the security portfolio. Informed tech support for 7 fellow drivers (electric-van reset by phone, cellular signal loss, battery drain).',
     transfer: ['Peer-level device troubleshooting', 'Prioritization under pressure', 'Customer-facing problem solving'],
   },
+  {
+    title: 'Delivery Associate',
+    org: 'Shipping Happens Inc. (Amazon DSP)',
+    loc: 'Charlotte, NC',
+    dates: 'Nov 2026–Present',
+    detail:
+      'Current Amazon DSP delivery route: route priorities, customer exceptions, and hard time windows.',
+    transfer: ['Prioritization under pressure', 'Customer-facing problem solving'],
+  },
 ] as const
 
 export type SkillBand = {

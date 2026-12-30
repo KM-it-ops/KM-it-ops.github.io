@@ -47,6 +47,7 @@ Before cybersecurity, I spent eight years at American Airlines in federally regu
 | --- | --- | --- | --- |
 | Ramp Agent → Crew Chief, Fleet Service Agent | American Airlines, Charlotte | 2015–2023 | Led 3–9 agents; CBP-cleared international flights; access control; discrepancy reporting; FAA/OSHA/IATA/CBP documentation |
 | Rural Carrier Associate | USPS, Kannapolis | 2024–2025 | Learned 8 of 15 routes; certified and sensitive materials on time-critical routes |
+| Delivery Associate | Shipping Happens Inc. (Amazon DSP) | 2026–Present | Current Amazon DSP route: route priorities, customer exceptions, hard time windows |
 | Delivery Associate | Fossa Logistics (Amazon DSP) | 2025–2026 | Route ownership under hard time windows; informal device support for 7 drivers — while finishing the degree and portfolio |
 
 ## Credentials
