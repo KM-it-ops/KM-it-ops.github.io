@@ -22,36 +22,24 @@ const SHEETS = [
   ['04', 'Labs'],
   ['05', 'Path'],
 ] as const
-const TOTAL = '05'
 const where = `${PERSON.city}${PERSON.remote ? ' · Remote' : ''}`
 const fullName = PERSON.name
 /** Same-page / relative forms of content.ts URLs (data untouched): works on any sub-path preview. */
 const MESSAGE_HREF = /#contact$/.test(PERSON.contactUrl) ? '#contact' : PERSON.contactUrl
 const RESUME_HREF = RESUME_PDF.startsWith('/') ? `.${RESUME_PDF}` : RESUME_PDF
-/** Web copy of the headshot (480x600, EXIF stripped). Relative like RESUME_HREF so sub-path previews work. */
-const PORTRAIT_SRC = './img/portrait.jpg'
-const PORTRAIT_ALT = `${PERSON.name} in a navy suit`
+/** Two-ink print of the headshot (480x600), generated with the Taste Skill ink plate. */
+const PORTRAIT_SRC = './img/portrait-ink.webp'
+const PORTRAIT_ALT = `${PERSON.name} in a navy suit, printed in two inks`
 
-function Chrome() {
-  const six = [1, 2, 3, 4, 5, 6].map((n) => <i key={n}>{n}</i>)
-  const abcd = ['A', 'B', 'C', 'D'].map((n) => <i key={n}>{n}</i>)
+function Sheet(props: { no: string; name: string; labelledBy: string; tone?: 'alt' | 'dark' | 'plain'; id?: string; children: ReactNode }) {
   return (
-    <div className="chrome" aria-hidden="true">
-      <span className="zones zt">{six}</span>
-      <span className="zones zb">{six}</span>
-      <span className="zones zl">{abcd}</span>
-      <span className="zones zr">{abcd}</span>
-      <span className="reg tl" /><span className="reg tr" /><span className="reg bl" /><span className="reg br" />
-      <span className="fl fl-t" /><span className="fl fl-r" /><span className="fl fl-b" /><span className="fl fl-l" />
-    </div>
-  )
-}
-
-function SheetFrame(props: { no: string; name: string; labelledBy: string; children: ReactNode }) {
-  return (
-    <section className="sheet" tabIndex={-1} id={`sheet-${props.no}`} aria-labelledby={props.labelledBy} data-sheet={props.no}>
-      <Chrome />
-      <p className="sheet-tag"><span>Sheet {props.no} / {TOTAL}</span><span>{props.name}</span></p>
+    <section
+      className={`sheet${props.tone ? ` sheet--${props.tone}` : ''}`}
+      tabIndex={-1}
+      id={props.id ?? `sheet-${props.no}`}
+      aria-labelledby={props.labelledBy}
+      data-sheet={props.no}
+    >
       {props.children}
     </section>
   )
@@ -60,254 +48,251 @@ function SheetFrame(props: { no: string; name: string; labelledBy: string; child
 function Cta({ message = true }: { message?: boolean }) {
   return (
     <div className="cta">
-      <a className="btn btn-pri" href={RESUME_HREF}>{RESUME_LABEL}</a>
-      {message ? <a className="btn" href={MESSAGE_HREF}>Message</a> : null}
-      <a className="btn" href={PERSON.github}>GitHub</a>
-      <a className="btn" href={PERSON.linkedin}>LinkedIn</a>
+      <a className="btn btn-ink" href={RESUME_HREF}>{RESUME_LABEL}</a>
+      {message ? <a className="btn btn-outline" href={MESSAGE_HREF}>Message</a> : null}
+      <a className="btn btn-outline" href={PERSON.github}>GitHub</a>
+      <a className="btn btn-outline" href={PERSON.linkedin}>LinkedIn</a>
     </div>
   )
 }
 
-const nameParts = PERSON.name.split(' ')
 function Cover() {
   return (
-    <SheetFrame no="01" name="Cover" labelledBy="h-name">
-      <div className="cover">
-        <div className="ident rv">
-          <p className="kicker"><span className="lbl">{PERSON.available}</span><span className="lbl">{where}</span></p>
-          <h1 id="h-name">
-            <span className="n1">{nameParts[0]} <span className="nw">{nameParts.slice(1).join(' ')}</span></span>
-          </h1>
-          <p className="role">{PERSON.role}</p>
-          <Cta />
-          <a className="proof" href={FEATURED.href}>
-            <span className="lbl">Start here · public repo</span>
-            <span className="proof-name">{FEATURED.name} <span aria-hidden="true">→</span></span>
-            <span className="proof-line">{firstSentence(FEATURED.line)}</span>
-          </a>
-          <p className="seek">{THROUGHLINE.seeking}</p>
-          <div className="noclaim">
-            <p className="lbl">{HIRE_BRIEF[2].label}</p>
-            <p>{HIRE_BRIEF[2].text}</p>
+    <Sheet no="01" name="Cover" labelledBy="h-name">
+      <div className="cover-hero">
+        <div className="wrap hero-grid">
+          <div className="hero-copy rv">
+            <h1 id="h-name" className="hero-name">Mahmoud <em>Al Kurdi</em></h1>
+            <p className="hero-role">{PERSON.role}</p>
+            <p className="hero-meta"><span className="dot" aria-hidden="true" />{PERSON.available}<span className="sep" aria-hidden="true">·</span>{where}</p>
+            <div className="hero-cta">
+              <a className="btn btn-cream" href={RESUME_HREF}>{RESUME_LABEL}</a>
+              <a className="btn btn-line" href={MESSAGE_HREF}>Message</a>
+              <a className="btn btn-line" href={PERSON.github}>GitHub</a>
+              <a className="btn btn-line" href={PERSON.linkedin}>LinkedIn</a>
+            </div>
+            <a className="feature" href={FEATURED.href}>
+              <span className="feature-k">Start here · public repo</span>
+              <span className="feature-name">{FEATURED.name} <span aria-hidden="true">→</span></span>
+              <span className="feature-line">{firstSentence(FEATURED.line)}</span>
+            </a>
           </div>
-        </div>
 
-        <aside className="titleblock rv" aria-labelledby="tb-h">
-          <h2 className="tb-h" id="tb-h"><span className="lbl">Title block</span></h2>
-          <div className="stamp" aria-hidden="true"><span>CompTIA</span><b>Security+ ce</b><span>SY0-701</span></div>
-          <div className="tb-top">
-            <figure className="tb-photo">
-              <span className="tb-frame">
-                <img src={PORTRAIT_SRC} width={480} height={600} alt={PORTRAIT_ALT} loading="eager" decoding="async" fetchPriority="high" />
-              </span>
-              <figcaption className="lbl">MAK / {PERSON.city}</figcaption>
+          <aside className="hero-side rv" aria-labelledby="tb-h">
+            <h2 className="tb-h" id="tb-h">Credentials</h2>
+            <figure className="portrait">
+              <img src={PORTRAIT_SRC} width={480} height={600} alt={PORTRAIT_ALT} loading="eager" decoding="async" fetchPriority="high" />
             </figure>
-            <dl className="tb tb-drawn">
-              <div className="tb-row"><dt className="lbl">Drawn by</dt><dd>{fullName}</dd></div>
+            <dl className="cred-list">
+              <div><dt>Credential</dt><dd>{CREDENTIALS.secPlus}<span className="sub">{CREDENTIALS.secPlusDates}</span></dd></div>
+              <div><dt>Degree</dt><dd>{CREDENTIALS.degree}<span className="sub">{CREDENTIALS.degreeDates} · {CREDENTIALS.honors}</span></dd></div>
+              <div><dt>Languages</dt><dd>{CREDENTIALS.languages}</dd></div>
             </dl>
-          </div>
-          <dl className="tb">
-            <div className="tb-row"><dt className="lbl">Credential</dt><dd>{CREDENTIALS.secPlus}<span className="sub">{CREDENTIALS.secPlusDates}</span></dd></div>
-            <div className="tb-row"><dt className="lbl">Degree</dt><dd>{CREDENTIALS.degree}<span className="sub">{CREDENTIALS.degreeDates}</span><span className="sub">{CREDENTIALS.honors}</span></dd></div>
-            <div className="tb-row"><dt className="lbl">Languages</dt><dd>{CREDENTIALS.languages}</dd></div>
-            <div className="tb-row tb-half"><dt className="lbl">Location</dt><dd>{where}</dd></div>
-            <div className="tb-row tb-half tb-half2"><dt className="lbl">Sheet</dt><dd>01 of {TOTAL}</dd></div>
-          </dl>
-        </aside>
-
-        <div className="cover-foot" aria-hidden="true">
-          <svg className="north" viewBox="0 0 40 52"><path d="M20 4 L30 40 L20 33 L10 40 Z" className="na-f" /><path d="M20 4 L20 33" className="na-l" /><text x="20" y="51" textAnchor="middle">N</text></svg>
-          <div className="scale"><span className="scale-bar"><i /><i /><i /><i /></span><span className="lbl">Scale 1:1 · not to be scaled</span></div>
+          </aside>
         </div>
       </div>
-      <div className="xhair" aria-hidden="true"><i className="xh-x" /><i className="xh-y" /><span className="xh-r">X 0000 · Y 0000</span></div>
-    </SheetFrame>
+
+      <div className="wrap cover-foot">
+        <p className="seek">{THROUGHLINE.seeking}</p>
+        <div className="cover-note">
+          <p className="cover-note-k">{HIRE_BRIEF[2].label}</p>
+          <p>{HIRE_BRIEF[2].text}</p>
+        </div>
+      </div>
+    </Sheet>
   )
 }
 
 function Skills() {
   return (
-    <SheetFrame no="02" name="Skills" labelledBy="h-schem">
-      <div className="sheet-head rv">
-        <h2 id="h-schem">Skills, with receipts</h2>
-        <p className="lede">{ETHOS}</p>
+    <Sheet no="02" name="Skills" labelledBy="h-schem" tone="alt">
+      <div className="wrap">
+        <header className="sec-head rv">
+          <h2 id="h-schem">Skills, with receipts</h2>
+          <p className="lede">{ETHOS}</p>
+        </header>
+        <div className="bands">
+          {SKILL_BANDS.map((b) => {
+            const id = `band-${LEVEL[b.tier]}`
+            return (
+              <section key={b.tier} className="band rv" aria-labelledby={id}>
+                <header className="band-h">
+                  <h3 className="band-tier" id={id}><i className="tier-mark" data-l={LEVEL[b.tier]} aria-hidden="true" />{b.tier}</h3>
+                  <p className="band-blurb">{b.blurb}</p>
+                </header>
+                <ul className={`band-list${b.items.length === 1 ? ' one' : ''}`}>
+                  {b.items.map((it) => (
+                    <li key={it.name}>
+                      <p className="sk-name">{it.name}</p>
+                      <p className="sk-proof">{it.proof}</p>
+                      {it.links?.length ? (
+                        <p className="sk-links">
+                          {it.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+                        </p>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          })}
+        </div>
       </div>
-      <div className="skill-bands">
-        {SKILL_BANDS.map((b) => {
-          const id = `band-${LEVEL[b.tier]}`
-          return (
-            <section key={b.tier} className="skill-band rv" aria-labelledby={id}>
-              <header className="band-h">
-                <h3 className="lbl band-tier" id={id}><span className="lvl" data-l={LEVEL[b.tier]}>{b.tier}</span></h3>
-                <p className="lbl band-blurb">{b.blurb}</p>
-              </header>
-              <ul className={`band-list${b.items.length === 1 ? ' one' : ''}`}>
-                {b.items.map((it) => (
-                  <li key={it.name}>
-                    <p className="sk-name">{it.name}</p>
-                    <p className="sk-proof">{it.proof}</p>
-                    {it.links?.length ? (
-                      <p className="sk-links">
-                        {it.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-                      </p>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        })}
-      </div>
-    </SheetFrame>
+    </Sheet>
   )
 }
 
 function Projects() {
   return (
-    <SheetFrame no="03" name="Projects" labelledBy="h-asm">
-      <div className="sheet-head rv">
-        <h2 id="h-asm">Projects</h2>
-        <p className="lede">Five security projects you can clone and run, plus engineering, reference, and client work.</p>
+    <Sheet no="03" name="Projects" labelledBy="h-asm">
+      <div className="wrap">
+        <header className="sec-head rv">
+          <h2 id="h-asm">Projects</h2>
+          <p className="lede">Five security projects you can clone and run, plus engineering, reference, and client work.</p>
+        </header>
+        <ol className="proj-grid">
+          {PARTS.map((x) => (
+            <li key={x.p.id} className={`proj rv${x.start ? ' proj--start' : ''}`}>
+              <p className="proj-meta">
+                <span className="pno">{x.no}</span>
+                <span className="ptag">{x.p.tag}{x.start ? ' · Start here' : ''}</span>
+              </p>
+              <h3>{x.p.name}</h3>
+              <p className="proj-line">{x.p.line}</p>
+              <a className="plink" href={x.href}>{x.linkLabel}</a>
+            </li>
+          ))}
+        </ol>
+        <p className="also-line rv">
+          <span className="k">Also public</span>
+          {ALSO.map((x) => <a key={x.p.id} href={x.href}>{x.p.name} →</a>)}
+        </p>
+        <p className="demos-line rv">
+          <a href={LINKS.interactivePortfolio} target="_blank" rel="noreferrer">Bonus: clickable demos of four projects (synthetic data) →</a>
+        </p>
       </div>
-      <ol className="proj-grid">
-        {PARTS.map((x) => (
-          <li key={x.p.id} className="proj rv">
-            <p className="proj-meta">
-              <span className="pno">{x.no}</span>
-              <span className="ptag">{x.p.tag}{x.start ? ' · Start here' : ''}</span>
-            </p>
-            <h3>{x.p.name}</h3>
-            <p>{x.p.line}</p>
-            <a className="plink" href={x.href}>{x.linkLabel}</a>
-          </li>
-        ))}
-      </ol>
-      <p className="also-line rv">
-        <span className="lbl">Also public</span>
-        {ALSO.map((x) => <a key={x.p.id} href={x.href}>{x.p.name} →</a>)}
-      </p>
-      <p className="demos-line rv">
-        <a href={LINKS.interactivePortfolio} target="_blank" rel="noreferrer">Bonus: clickable demos of four projects (synthetic data) →</a>
-      </p>
-    </SheetFrame>
+    </Sheet>
   )
 }
 
 function Details() {
   const a = CASE_FILES[0]
   return (
-    <SheetFrame no="04" name="Labs" labelledBy="h-det">
-      <div className="sheet-head rv">
-        <h2 id="h-det">Detail A: case file {a.course}</h2>
-        <p className="lede">One coursework lab, written up end to end: the problem, the method, the evidence, and the result.</p>
-      </div>
-      <article className="detail rv" id="detail-a" aria-labelledby="h-case">
-        <div className="detail-mark" aria-hidden="true"><span>A</span></div>
-        <header className="detail-h">
-          <p className="lbl">{a.course} · Best for: {a.bestFor} · Coursework lab</p>
-          <h3 id="h-case">{a.name}</h3>
+    <Sheet no="04" name="Labs" labelledBy="h-det" tone="alt">
+      <div className="wrap">
+        <header className="sec-head rv">
+          <h2 id="h-det">Detail A: case file {a.course}</h2>
+          <p className="lede">One coursework lab, written up end to end: the problem, the method, the evidence, and the result.</p>
         </header>
-        <div className="detail-grid">
-          <section className="dg dg-prob"><h4 className="lbl">Problem</h4><p>{a.problem}</p></section>
-          <section className="dg dg-meth"><h4 className="lbl">Method</h4><ol className="steps">{a.method.map((m) => <li key={m}>{m}</li>)}</ol></section>
-          <section className="dg dg-ev"><h4 className="lbl">Evidence</h4><ul className="files">{a.evidence.map((e) => {
-            const [f, ...d] = e.split(': ')
-            return <li key={e}>{d.length ? <><code>{f}</code>: {d.join(': ')}</> : e}</li>
-          })}</ul></section>
-          <section className="dg dg-res"><h4 className="lbl">Result</h4><p>{a.result}</p></section>
-          <section className="dg dg-sig"><h4 className="lbl">Hire signal</h4><p className="sig">{a.hireSignal}</p></section>
-        </div>
-      </article>
-      <section className="labs rv" id="labs" aria-labelledby="h-labs">
-        <h3 id="h-labs">Lab schedule</h3>
-        <div className="tbl-wrap" role="region" aria-label="Lab schedule table, scrollable" tabIndex={0}>
-          <table className="labs-t">
-            <thead><tr><th scope="col">Course</th><th scope="col">Lab</th><th scope="col">Best for</th></tr></thead>
-            <tbody>
-              {CASE_FILES.map((c, i) => (
-                <tr key={c.id} id={`lab-${c.id}`}>
-                  <td className="code">{c.course}</td>
-                  <td>{i === 0 ? <a href="#detail-a">{c.name}</a> : c.name}</td>
-                  <td>{c.bestFor}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </SheetFrame>
+        <article className="detail rv" id="detail-a" aria-labelledby="h-case">
+          <header className="detail-h">
+            <p className="detail-meta">{a.course} · Best for: {a.bestFor} · Coursework lab</p>
+            <h3 id="h-case">{a.name}</h3>
+          </header>
+          <div className="detail-grid">
+            <section className="dg dg-prob"><h4>Problem</h4><p>{a.problem}</p></section>
+            <section className="dg dg-meth"><h4>Method</h4><ol className="steps">{a.method.map((m) => <li key={m}>{m}</li>)}</ol></section>
+            <section className="dg dg-ev"><h4>Evidence</h4><ul className="files">{a.evidence.map((e) => {
+              const [f, ...d] = e.split(': ')
+              return <li key={e}>{d.length ? <><code>{f}</code>: {d.join(': ')}</> : e}</li>
+            })}</ul></section>
+            <section className="dg dg-res"><h4>Result</h4><p>{a.result}</p></section>
+            <section className="dg dg-sig"><h4>Hire signal</h4><p className="sig">{a.hireSignal}</p></section>
+          </div>
+        </article>
+        <section className="labs rv" id="labs" aria-labelledby="h-labs">
+          <h3 id="h-labs">Lab schedule</h3>
+          <div className="tbl-wrap" role="region" aria-label="Lab schedule table, scrollable" tabIndex={0}>
+            <table className="labs-t">
+              <thead><tr><th scope="col">Course</th><th scope="col">Lab</th><th scope="col">Best for</th></tr></thead>
+              <tbody>
+                {CASE_FILES.map((c, i) => (
+                  <tr key={c.id} id={`lab-${c.id}`}>
+                    <td className="code">{c.course}</td>
+                    <td>{i === 0 ? <a href="#detail-a">{c.name}</a> : c.name}</td>
+                    <td>{c.bestFor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </Sheet>
   )
 }
 
-/* Year axis 2015 → 2026. Positions are presentation geometry. */
+/* Year axis 2015 → 2027. Positions are presentation geometry. */
 const Y0 = 2015
-const Y1 = 2026
+const Y1 = 2027
 const pos = (y: number) => ((y - Y0) / (Y1 - Y0)).toFixed(3)
-// Dates may carry months ("Mar 2015–Nov 2023"); the timeline only needs the year.
 const year = (s: string) => Number((s.match(/\d{4}/) ?? ['NaN'])[0])
 const span = (dates: string) => {
   const [a, b] = dates.split('–')
-  return [pos(year(a)), pos(year(b))]
+  // An open-ended role ("–Present") runs to the end of the axis.
+  const end = /present/i.test(b ?? '') ? Y1 : year(b)
+  return [pos(year(a)), pos(end)]
 }
 
 function Path() {
   return (
-    <SheetFrame no="05" name="Path" labelledBy="h-path">
-      <div className="sheet-head rv"><h2 id="h-path">{THROUGHLINE.title}</h2></div>
-      <div className="path-grid">
-        <div className="through rv">{THROUGHLINE.body.map((p) => <p key={p}>{p}</p>)}</div>
-        <dl className="brief rv">{HIRE_BRIEF.slice(0, 2).map((h) => <div key={h.label}><dt className="lbl">{h.label}</dt><dd>{h.text}</dd></div>)}</dl>
-      </div>
-      <section className="tl rv" aria-labelledby="h-exp">
-        <h3 id="h-exp">Experience, to scale</h3>
-        <div className="tl-axis" aria-hidden="true">
-          <div className="tl-ticks">
-            {[2015, 2017, 2019, 2021, 2023].map((y) => <span key={y} style={{ ['--x' as string]: pos(y) }}>{y}</span>)}
-            <span style={{ ['--x' as string]: '1' }}>2026</span>
-          </div>
-          <div className="tl-bars">
-            {EXPERIENCE.map((e, i) => {
-              const [a, b] = span(e.dates)
-              return (
-                <span key={e.org} className="tlb" style={{ ['--a' as string]: a, ['--b' as string]: b }}>
-                  <i className="dl-h" /><em>{i === 0 ? `${e.org} · ${e.dates}` : e.org.split(' ')[0]}</em>
-                </span>
-              )
-            })}
-          </div>
+    <Sheet no="05" name="Path" labelledBy="h-path">
+      <div className="wrap">
+        <header className="sec-head rv"><h2 id="h-path">{THROUGHLINE.title}</h2></header>
+        <div className="path-grid">
+          <div className="through rv">{THROUGHLINE.body.map((p) => <p key={p}>{p}</p>)}</div>
+          <dl className="brief rv">{HIRE_BRIEF.slice(0, 2).map((h) => <div key={h.label}><dt>{h.label}</dt><dd>{h.text}</dd></div>)}</dl>
         </div>
-        <ol className="jobs">
-          {EXPERIENCE.map((e) => (
-            <li key={e.org}>
-              <p className="lbl">{e.dates} · {e.loc}</p>
-              <h4>{e.title} · {e.org}</h4>
-              <p>{e.detail}</p>
-              <ul className="xfer">{e.transfer.map((t) => <li key={t}>{t}</li>)}</ul>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <div className="contact rv" id="contact">
-        <div className="contact-copy">
-          <h3>Contact</h3>
-          <p>{THROUGHLINE.seeking}</p>
-          <Cta message={false} />
-        </div>
-        <form className="bp-form" action={CONTACT_FORM.endpoint} method="POST" aria-describedby="bp-form-status">
-          <input type="hidden" name="access_key" value={CONTACT_FORM.accessKey} />
-          <input type="hidden" name="subject" value="New message from km-it-ops.github.io" />
-          <input type="hidden" name="from_name" value="KM-it-ops portfolio" />
-          <input type="checkbox" name="botcheck" className="bp-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <label className="bp-field"><span className="lbl">Name</span><input type="text" name="name" required maxLength={120} autoComplete="name" /></label>
-          <label className="bp-field"><span className="lbl">Your email</span><input type="email" name="email" required maxLength={200} autoComplete="email" /></label>
-          <label className="bp-field bp-wide"><span className="lbl">Message</span><textarea name="message" required rows={5} maxLength={4000} /></label>
-          <div className="bp-foot">
-            <button type="submit" className="btn btn-pri">Send message</button>
-            <p id="bp-form-status" className="bp-status" role="status" aria-live="polite" />
+        <section className="tl rv" aria-labelledby="h-exp">
+          <h3 id="h-exp">Experience, to scale</h3>
+          <div className="tl-axis" aria-hidden="true">
+            <div className="tl-ticks">
+              {[2015, 2017, 2019, 2021, 2023, 2025, 2027].map((y) => <span key={y} style={{ ['--x' as string]: pos(y) }}>{y}</span>)}
+            </div>
+            <div className="tl-bars">
+              {EXPERIENCE.map((e, i) => {
+                const [a, b] = span(e.dates)
+                return (
+                  <span key={e.org} className="tlb" style={{ ['--a' as string]: a, ['--b' as string]: b }}>
+                    <em>{i === 0 ? `${e.org} · ${e.dates}` : e.org.split(' ').slice(0, 2).join(' ')}</em>
+                  </span>
+                )
+              })}
+            </div>
           </div>
-        </form>
+          <ol className="jobs">
+            {EXPERIENCE.map((e) => (
+              <li key={e.org}>
+                <p className="job-meta">{e.dates} · {e.loc}</p>
+                <h4>{e.title} · {e.org}</h4>
+                <p>{e.detail}</p>
+                <ul className="xfer">{e.transfer.map((t) => <li key={t}>{t}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <div className="contact rv" id="contact">
+          <div className="contact-copy">
+            <h3>Contact</h3>
+            <p>{THROUGHLINE.seeking}</p>
+            <Cta message={false} />
+          </div>
+          <form className="bp-form" action={CONTACT_FORM.endpoint} method="POST" aria-describedby="bp-form-status">
+            <input type="hidden" name="access_key" value={CONTACT_FORM.accessKey} />
+            <input type="hidden" name="subject" value="New message from km-it-ops.github.io" />
+            <input type="hidden" name="from_name" value="KM-it-ops portfolio" />
+            <input type="checkbox" name="botcheck" className="bp-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <label className="bp-field"><span>Name</span><input type="text" name="name" required maxLength={120} autoComplete="name" /></label>
+            <label className="bp-field"><span>Your email</span><input type="email" name="email" required maxLength={200} autoComplete="email" /></label>
+            <label className="bp-field bp-wide"><span>Message</span><textarea name="message" required rows={5} maxLength={4000} /></label>
+            <div className="bp-foot">
+              <button type="submit" className="btn btn-ink">Send message</button>
+              <p id="bp-form-status" className="bp-status" role="status" aria-live="polite" />
+            </div>
+          </form>
+        </div>
       </div>
-    </SheetFrame>
+    </Sheet>
   )
 }
 
@@ -315,10 +300,9 @@ export default function Blueprint() {
   return (
     <>
       <a className="skip" href="#sheet-01">Skip to content</a>
-      <div className="deep" aria-hidden="true" />
       <header className="bar">
         <div className="bar-in">
-          <a className="mark" href="#sheet-01" aria-label={`MAK, ${PERSON.name}, back to cover sheet`}><span aria-hidden="true">MAK</span></a>
+          <a className="mark" href="#sheet-01" aria-label={`MAK, ${PERSON.name}, back to cover`}><span aria-hidden="true">MAK</span></a>
           <nav className="index-nav" aria-label="Sheet index">
             <ol>
               {SHEETS.map(([no, nm], i) => (
@@ -326,9 +310,7 @@ export default function Blueprint() {
               ))}
             </ol>
           </nav>
-          <button className="paper" type="button" id="paper" aria-pressed="false" hidden>
-            <span className="sw" aria-hidden="true" /><span className="pl-long">Light paper</span><span className="pl-short">Light</span>
-          </button>
+          <a className="bar-cta" href={RESUME_HREF}>{RESUME_LABEL}</a>
         </div>
       </header>
       <main id="main">
@@ -339,8 +321,10 @@ export default function Blueprint() {
         <Path />
       </main>
       <footer className="foot">
-        <p className="lbl">{fullName} · {where} · Sheet set 01–{TOTAL}</p>
-        <p className="foot-links"><a href="fonts/LICENSES.txt">Font licenses</a></p>
+        <div className="wrap foot-in">
+          <p>{fullName} · {where} · Sheet set 01–05</p>
+          <p className="foot-links"><a href="fonts/LICENSES.txt">Font licenses</a></p>
+        </div>
       </footer>
     </>
   )

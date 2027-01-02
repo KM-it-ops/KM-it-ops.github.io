@@ -2,7 +2,7 @@
 
 Portfolio for a **Junior Security Analyst · IT Support / Service Desk** job search. B.S. in Information Technologies, Cybersecurity concentration, summa cum laude, SNHU · CompTIA Security+.
 
-**Design:** A blueprint drawing set with five sheets (Cover, Skills, Projects, Labs, Path) on light or dark paper. The HTML is prerendered, `src/blueprint/enhance.ts` adds the theme toggle, sheet reveal, crosshair, and contact form after load, and `prefers-reduced-motion` is honoured. Copy lives in [`src/content.ts`](src/content.ts) and [`content/BRIEF.md`](content/BRIEF.md).
+**Design:** An editorial hire dossier ("The Dossier") with five sheets (Cover, Skills, Projects, Labs, Path): ivory paper, warm ink, copper accent, a navy art hero with a generated gradient surface and a two-ink portrait print. The HTML is prerendered, `src/blueprint/enhance.ts` adds the sheet reveal, index tracking and contact form after load, and `prefers-reduced-motion` is honoured. Copy lives in [`src/content.ts`](src/content.ts) and [`content/BRIEF.md`](content/BRIEF.md).
 
 ## Live
 
@@ -12,8 +12,8 @@ Portfolio for a **Junior Security Analyst · IT Support / Service Desk** job sea
 ## Stack
 
 - Vite + React 19 + TypeScript, prerendered by `scripts/prerender.mjs`
-- Blueprint CSS with self-hosted Unbounded, Red Hat Text and Roboto Mono fonts
-- Playwright + axe QA (`qa/qa.py`): 5 viewports × 2 themes × reduced motion, plus a no-JS pass
+- Single stylesheet (`src/blueprint/blueprint.css`) with self-hosted Inter Tight, Newsreader and JetBrains Mono fonts (OFL)
+- CDP + axe QA: 1440×950 and 390×844, reveal-on-scroll, zero axe violations, no horizontal overflow, no-JS pass (`qa/qa.py` is the older Playwright script)
 
 ## Develop and deploy
 

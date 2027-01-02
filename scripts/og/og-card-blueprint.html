@@ -1,32 +1,33 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:"Unbounded";src:url("../../public/fonts/unbounded.woff2") format("woff2");font-weight:200 900}
-@font-face{font-family:"Red Hat Text";src:url("../../public/fonts/redhattext.woff2") format("woff2");font-weight:300 700}
-@font-face{font-family:"Roboto Mono";src:url("../../public/fonts/robotomono.woff2") format("woff2");font-weight:100 700}
+@font-face{font-family:"Inter Tight";src:url("../../public/fonts/inter-tight-normal.woff2") format("woff2");font-weight:400 700}
+@font-face{font-family:"Newsreader";src:url("../../public/fonts/newsreader-italic.woff2") format("woff2");font-weight:400 600;font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url("../../public/fonts/jetbrains-mono-normal.woff2") format("woff2");font-weight:400 600}
 *{box-sizing:border-box;margin:0}
-html,body{width:1200px;height:630px;background:#071B33;color:#EEF5FF;overflow:hidden}
-.sheet{position:absolute;inset:28px;background:#0B2747;border:2px solid #7CC4F5;
- background-image:linear-gradient(rgba(124,196,245,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(124,196,245,.16) 1px,transparent 1px),linear-gradient(rgba(124,196,245,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,196,245,.07) 1px,transparent 1px);
- background-size:96px 96px,96px 96px,24px 24px,24px 24px}
-.sheet::after{content:"";position:absolute;inset:10px;border:1px solid #7CC4F5}
-.lbl{font:500 20px/1 "Roboto Mono";letter-spacing:.06em;text-transform:uppercase;color:#B4CBE6}
-.tag{position:absolute;left:64px;top:44px;color:#FFC56B}
-.mark{position:absolute;left:64px;top:104px;width:84px;height:84px}
-h1{position:absolute;left:64px;top:214px;font:700 78px/1.02 "Unbounded";letter-spacing:-.01em}
-h1 span{display:block;font:400 44px/1.3 "Unbounded";color:#7FD8FF}
-.dim{position:absolute;left:64px;width:640px;top:410px;height:1px;background:#7CC4F5}
-.dim::before,.dim::after{content:"";position:absolute;top:-8px;width:1px;height:17px;background:#7CC4F5}.dim::after{right:0}
-.role{position:absolute;left:64px;top:430px;width:1040px;font:500 28px/1.35 "Red Hat Text";color:#EEF5FF}
-.stamp{position:absolute;right:76px;top:64px;transform:rotate(-6deg);display:grid;justify-items:center;gap:6px;padding:14px 26px;border:3px solid #FFC56B;outline:2px solid #FFC56B;outline-offset:6px;background:#0B2747;color:#FFC56B}
-.stamp b{font:700 34px/1.1 "Unbounded"}
-.foot{position:absolute;left:64px;bottom:44px}
-.site{position:absolute;right:64px;bottom:44px;color:#7FD8FF}
-</style></head><body><div class="sheet">
-<p class="lbl tag">Sheet 01 / 05 · Cover</p>
-<svg class="mark" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" fill="#0B2747" stroke="#7CC4F5" stroke-width="2"/><rect x="7.5" y="7.5" width="49" height="49" fill="none" stroke="#7CC4F5" stroke-dasharray="3 2"/><g fill="none" stroke="#EEF5FF" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M11 46V18l7 16 7-16v28"/><path d="M28 46L35 18L42 46"/><path d="M30.6 36h8.8"/><path d="M45 18v28M55 18 47.2 32 55 46"/></g><path d="M12 50h40" stroke="#FFC56B" stroke-width="2"/></svg>
-<div class="stamp"><span class="lbl" style="color:#FFC56B">CompTIA</span><b>Security+ ce</b><span class="lbl" style="color:#FFC56B">SY0-701</span></div>
-<h1>Mahmoud <span>Al Kurdi</span></h1>
-<p class="role">Junior Security Analyst · IT Support / Service Desk</p>
-<p class="role" style="top:480px;color:#B4CBE6;font-size:23px">CompTIA Security+ · B.S. in IT (Cybersecurity) · 3.96 GPA</p>
-<p class="lbl foot">Charlotte, NC · Remote</p>
-<p class="lbl site">km-it-ops.github.io</p>
-</div></body></html>
+html,body{width:1200px;height:630px;background:#0d1a2b;color:#f7f1e3;overflow:hidden;position:relative;font-family:"Inter Tight",sans-serif}
+.bg{position:absolute;inset:0;background:url("../../public/img/hero-wide.png") center/cover}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,22,.88) 0,rgba(7,13,22,.58) 54%,rgba(7,13,22,.1) 100%)}
+.wrap{position:absolute;inset:0;padding:54px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;gap:14px}
+.mark{width:46px;height:46px;border-radius:9px;background:#f4f0e6;color:#1a1813;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.03em}
+.k{font-weight:600;font-size:17px;color:#ffb072}
+h1{margin-top:16px;font-weight:600;font-size:96px;line-height:.92;letter-spacing:-.045em;color:#fbf6ea}
+h1 em{display:block;font-family:"Newsreader",serif;font-style:italic;font-weight:500;font-size:.9em;letter-spacing:-.02em}
+.role{margin-top:22px;font-weight:500;font-size:27px;line-height:1.25;color:#f3ead8;max-width:600px}
+.chips{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;max-width:660px}
+.chip{border:1px solid rgba(247,241,227,.38);border-radius:999px;padding:8px 16px;font-weight:600;font-size:16px;color:#fbf6ea}
+.portrait{position:absolute;right:62px;bottom:54px;width:212px;border:1px solid rgba(247,241,227,.36);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.portrait img{display:block;width:100%}
+.foot{position:absolute;left:64px;bottom:46px;font-family:"JetBrains Mono",monospace;font-size:15px;color:#c9c3b4;letter-spacing:.02em}
+</style></head><body>
+<div class="bg"></div><div class="scrim"></div>
+<div class="wrap">
+  <div>
+    <div class="top"><span class="mark">MAK</span><span class="k">Portfolio · km-it-ops.github.io</span></div>
+    <h1>Mahmoud <em>Al Kurdi</em></h1>
+    <p class="role">Junior Security Analyst · IT Support / Service Desk</p>
+    <div class="chips"><span class="chip">CompTIA Security+ ce</span><span class="chip">B.S. IT, Cybersecurity · 3.96</span><span class="chip">Charlotte, NC · Remote</span></div>
+  </div>
+</div>
+<div class="portrait"><img src="../../public/img/portrait-ink.webp" alt=""></div>
+<p class="foot">Clone and run the log anomaly detector → github.com/KM-it-ops</p>
+</body></html>
