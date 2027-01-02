@@ -3,13 +3,13 @@
 </p>
 
 <p align="left">
-  <a href="https://km-it-ops.github.io/"><img src="https://img.shields.io/badge/Portfolio-live-7CC4F5?style=flat-square&labelColor=071B33" alt="Portfolio"></a>
-  <a href="https://km-it-ops.github.io/Mahmoud_Al_Kurdi_Resume.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-FFC56B?style=flat-square&labelColor=071B33" alt="Resume PDF"></a>
-  <a href="https://www.linkedin.com/in/mahmoud-al-kurdi-it/"><img src="https://img.shields.io/badge/LinkedIn-connect-7CC4F5?style=flat-square&logo=linkedin&labelColor=071B33" alt="LinkedIn"></a>
-  <img src="https://img.shields.io/badge/CompTIA-Security%2B%20ce-7CC4F5?style=flat-square&labelColor=071B33" alt="CompTIA Security+ ce">
-  <img src="https://img.shields.io/badge/SNHU-Summa%203.96%20GPA-7CC4F5?style=flat-square&labelColor=071B33" alt="SNHU Summa Cum Laude, 3.96 GPA">
-  <img src="https://img.shields.io/badge/Charlotte%2C%20NC%20%2F%20Remote-7CC4F5?style=flat-square&labelColor=071B33" alt="Charlotte, NC / Remote">
-  <img src="https://img.shields.io/badge/status-open%20to%20work-FFC56B?style=flat-square&labelColor=071B33" alt="Open to work">
+  <a href="https://km-it-ops.github.io/"><img src="https://img.shields.io/badge/Portfolio-live-c2571d?style=flat-square&labelColor=1a1813" alt="Portfolio"></a>
+  <a href="https://km-it-ops.github.io/Mahmoud_Al_Kurdi_Resume.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-f0913d?style=flat-square&labelColor=1a1813" alt="Resume PDF"></a>
+  <a href="https://www.linkedin.com/in/mahmoud-al-kurdi-it/"><img src="https://img.shields.io/badge/LinkedIn-connect-c2571d?style=flat-square&logo=linkedin&labelColor=1a1813" alt="LinkedIn"></a>
+  <img src="https://img.shields.io/badge/CompTIA-Security%2B%20ce-c2571d?style=flat-square&labelColor=1a1813" alt="CompTIA Security+ ce">
+  <img src="https://img.shields.io/badge/SNHU-Summa%203.96%20GPA-c2571d?style=flat-square&labelColor=1a1813" alt="SNHU Summa Cum Laude, 3.96 GPA">
+  <img src="https://img.shields.io/badge/Charlotte%2C%20NC%20%2F%20Remote-c2571d?style=flat-square&labelColor=1a1813" alt="Charlotte, NC / Remote">
+  <img src="https://img.shields.io/badge/status-open%20to%20work-f0913d?style=flat-square&labelColor=1a1813" alt="Open to work">
 </p>
 
 ## Hi, I'm Mahmoud

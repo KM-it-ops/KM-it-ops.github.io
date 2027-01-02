@@ -8,162 +8,153 @@
   <link rel="canonical" href="https://km-it-ops.github.io/resume.html" />
   <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E4DECD" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071B33" />
-  <link rel="preload" href="./fonts/redhattext.woff2" as="font" type="font/woff2" crossorigin />
-  <script>
-    /* Same paper as the portfolio: saved choice (kmBlueprintPaper) wins, else the OS setting. No JS = CSS media query fallback. */
-    (function(){var d=document.documentElement;try{var t=localStorage.getItem('kmBlueprintPaper');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();
-  </script>
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f0e6" />
+  <link rel="preload" href="./fonts/inter-tight-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin />
   <style>
-    /* MAK Blueprint system (tokens mirror src/blueprint/blueprint.css). Fonts: OFL 1.1, self-hosted. */
-    @font-face{font-family:"Unbounded";src:url("./fonts/unbounded.woff2") format("woff2");font-weight:200 900;font-display:swap}
-    @font-face{font-family:"Red Hat Text";src:url("./fonts/redhattext.woff2") format("woff2");font-weight:300 700;font-display:swap}
-    @font-face{font-family:"Roboto Mono";src:url("./fonts/robotomono.woff2") format("woff2");font-weight:100 700;font-display:swap}
+    /* The Dossier — resume sheet (tokens mirror src/blueprint/blueprint.css). Fonts: OFL 1.1, self-hosted. */
+    @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 700;font-display:swap;src:url("./fonts/inter-tight-normal.woff2") format("woff2")}
+    @font-face{font-family:"Inter Tight";font-style:italic;font-weight:500;font-display:swap;src:url("./fonts/inter-tight-italic.woff2") format("woff2")}
+    @font-face{font-family:"Newsreader";font-style:normal;font-weight:400 600;font-display:swap;src:url("./fonts/newsreader-normal.woff2") format("woff2")}
+    @font-face{font-family:"Newsreader";font-style:italic;font-weight:400 600;font-display:swap;src:url("./fonts/newsreader-italic.woff2") format("woff2")}
+    @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url("./fonts/jetbrains-mono-normal.woff2") format("woff2")}
     :root{
-      --f-disp:"Unbounded","Arial Black",system-ui,sans-serif;
-      --f-body:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
-      --f-mono:"Roboto Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-      color-scheme:dark;
-      --page:#071B33;--sheet:#0B2747;--panel:#0E3157;--line:#7CC4F5;--wire:rgba(124,196,245,.30);
-      --text:#EEF5FF;--muted:#B4CBE6;--cyan:#7FD8FF;--amber:#FFC56B;
-      --cta-bg:#FFC56B;--cta-fg:#071B33;--focus:#FFC56B;--g:rgba(124,196,245,.07);
+      --f-sans:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --f-serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+      --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+      --ivory:#f4f0e6; --paper:#fffdf8; --ink:#1a1813; --ink-2:#302c24; --muted:#545048;
+      --copper:#c2571d; --copper-deep:#a2440f; --copper-light:#ffb072;
+      --line:rgba(26,24,19,.16); --line-2:rgba(26,24,19,.34);
+      --dark:#0d1a2b; --sh:0 2px 6px rgba(27,25,19,.07),0 20px 50px rgba(27,25,19,.12);
     }
-    [data-theme="light"]{color-scheme:light;
-      --page:#E4DECD;--sheet:#FBF7EC;--panel:#F2ECDC;--line:#2B66A8;--wire:rgba(43,102,168,.32);
-      --text:#0D2138;--muted:#33506F;--cyan:#0A4F99;--amber:#8A4500;
-      --cta-bg:#0D3A6E;--cta-fg:#FFFFFF;--focus:#A84300;--g:rgba(43,102,168,.06);
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;padding:clamp(12px,3vw,40px) clamp(12px,3vw,28px);background:var(--ivory);color:var(--ink);font:400 1.02rem/1.58 var(--f-serif);font-kerning:normal;-webkit-font-smoothing:antialiased}
+    a{color:var(--copper-deep);text-underline-offset:.16em;text-decoration-thickness:1px;text-decoration-color:rgba(162,68,15,.4)}
+    a:hover{color:var(--ink)}
+    :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+    ::selection{background:#ffd9c4;color:var(--ink)}
+    .sheet{max-width:54rem;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+    .banner{position:relative;background:#0d1a2b url("./img/hero-wide.png") center 42%/cover no-repeat;color:#fbf6ea;padding:clamp(22px,3.4vw,36px) clamp(20px,4vw,44px) clamp(20px,3vw,32px)}
+    .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,22,.82) 0%,rgba(7,13,22,.5) 58%,rgba(7,13,22,.16) 100%)}
+    .banner > *{position:relative}
+    .top{display:flex;align-items:center;gap:12px;margin-bottom:clamp(14px,2vw,22px);flex-wrap:wrap}
+    .mark{display:inline-grid;place-items:center;inline-size:42px;block-size:42px;border-radius:8px;background:#fbf6ea;color:var(--ink);font:700 .78rem/1 var(--f-sans);letter-spacing:.02em;text-decoration:none;flex:none}
+    .kind{font:600 .84rem/1.2 var(--f-sans);color:var(--copper-light)}
+    h1{margin:0;font:600 clamp(2.1rem,4.6vw,3.3rem)/.96 var(--f-sans);letter-spacing:-.045em;color:#fbf6ea;overflow-wrap:anywhere}
+    h1 em{display:block;font:italic 500 .95em/1.02 var(--f-serif);letter-spacing:-.02em}
+    .sub{margin:.75rem 0 0;font:500 clamp(1rem,1.5vw,1.14rem)/1.35 var(--f-sans);letter-spacing:-.01em;color:#f3ead8}
+    .meta{margin:.55rem 0 0;font:500 .86rem/1.7 var(--f-sans);color:#d4ccbb;overflow-wrap:anywhere}
+    .meta a{color:#fbf6ea;text-decoration-color:rgba(251,246,234,.45)}
+    .meta a:hover{color:#fff}
+    .meta .sep{opacity:.55;margin:0 .3em}
+    .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;padding:clamp(14px,2vw,18px) clamp(20px,4vw,44px);background:var(--ivory);border-bottom:1px solid var(--line)}
+    .actions{display:flex;flex-wrap:wrap;gap:.5rem .6rem;align-items:center}
+    .actions a{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;padding:.55em 1.05em;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:600 .92rem/1.15 var(--f-sans);letter-spacing:-.01em;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+    .actions a:hover{background:var(--paper);border-color:var(--ink);color:var(--ink)}
+    .actions a.primary{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+    .actions a.primary:hover{background:#0e0c09;color:var(--ivory)}
+    .actions a.quiet{border-color:transparent;color:var(--copper-deep);padding-inline:.5em}
+    .actions a.quiet:hover{background:transparent;text-decoration:underline}
+    .note{margin:0;flex:1 1 16rem;font:italic 400 .94rem/1.45 var(--f-serif);color:var(--muted)}
+    .content{padding:clamp(20px,3.4vw,38px) clamp(20px,4vw,44px) clamp(24px,4vw,44px)}
+    .content > :first-child{margin-top:0}
+    h2{display:flex;align-items:center;gap:.55rem;margin:1.7rem 0 .55rem;padding-top:.85rem;border-top:1px solid var(--line-2);font:600 1.06rem/1.2 var(--f-sans);letter-spacing:-.015em;color:var(--ink)}
+    h2::before{content:"";inline-size:9px;block-size:9px;border-radius:3px;background:var(--copper);flex:none}
+    h3{margin:.85rem 0 0;font:600 1.02rem/1.3 var(--f-sans);letter-spacing:-.015em;color:var(--ink)}
+    .row{display:flex;justify-content:space-between;align-items:baseline;gap:.15rem 1rem;flex-wrap:wrap}
+    .row > span{font:500 .76rem/1.4 var(--f-mono);color:var(--muted);white-space:nowrap}
+    .muted{color:var(--muted);font-size:.95rem;line-height:1.45;overflow-wrap:anywhere}
+    .muted a{color:var(--copper-deep);overflow-wrap:anywhere}
+    p{margin:.35rem 0;max-inline-size:70ch;overflow-wrap:break-word}
+    ul{margin:.3rem 0 .5rem;padding-inline-start:1.15rem;max-inline-size:70ch}
+    li{margin:.22rem 0;overflow-wrap:break-word}
+    li::marker{color:var(--copper-deep)}
+    strong{font-weight:600}
+    .job{margin-bottom:.9rem;break-inside:avoid}
+    .job:last-child{margin-bottom:0}
+    .job p{margin:.15rem 0}
+    @media (max-width:560px){
+      .banner{background-image:url("./img/hero-phone.png");background-position:center 30%}
+      .row > span{white-space:normal}
     }
-    @media (prefers-color-scheme: light){
-      :root:not([data-theme]){color-scheme:light;
-        --page:#E4DECD;--sheet:#FBF7EC;--panel:#F2ECDC;--line:#2B66A8;--wire:rgba(43,102,168,.32);
-        --text:#0D2138;--muted:#33506F;--cyan:#0A4F99;--amber:#8A4500;
-        --cta-bg:#0D3A6E;--cta-fg:#FFFFFF;--focus:#A84300;--g:rgba(43,102,168,.06);
-      }
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0; padding: clamp(10px, 2.6vw, 40px);
-      background: var(--page); color: var(--text);
-      font: 400 1.125rem/1.6 var(--f-body);
-      background-image: linear-gradient(var(--g) 1px, transparent 1px), linear-gradient(90deg, var(--g) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    main {
-      position: relative; max-width: 46rem; margin: 0 auto;
-      padding: clamp(28px, 5vw, 56px) clamp(18px, 5vw, 48px) clamp(32px, 5vw, 56px);
-      background: var(--sheet); border: 1.5px solid var(--line); outline: 1px solid var(--wire); outline-offset: -10px;
-    }
-    main > * { max-width: 40rem; margin-left: auto; margin-right: auto; }
-    .mark {
-      display: grid; place-items: center; width: max-content; min-width: 48px; height: 48px; padding: 0 8px;
-      margin: 0 auto .9rem; position: relative; border: 1.5px solid var(--line); color: var(--text);
-      font: 700 1rem var(--f-disp); letter-spacing: -.03em;
-    }
-    .mark::after { content: ""; position: absolute; inset: 4px; border: 1px dashed var(--wire); }
-    .mark::before { content: ""; position: absolute; left: 8px; right: 8px; bottom: -6px; height: 2px; background: var(--amber); }
-    h1 { font: 700 clamp(1.625rem, 1.2rem + 1.4vw, 2.125rem)/1.15 var(--f-disp); letter-spacing: -.01em; margin: 0 auto; text-align: center; text-wrap: balance; }
-    .sub { text-align: center; color: var(--text); font: 500 1.125rem/1.45 var(--f-body); margin: .5rem auto .35rem; }
-    .meta { text-align: center; color: var(--muted); font-size: 1rem; margin: 0 auto 1.1rem; line-height: 1.55; overflow-wrap: anywhere; }
-    .actions {
-      display: flex; flex-wrap: wrap; gap: .65rem; justify-content: center;
-      margin: 0 auto 1.5rem;
-    }
-    .actions a {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 44px; min-width: 44px; padding: .55rem 1.1rem;
-      border: 1.5px solid var(--line); border-radius: 0;
-      text-decoration: none; font: 600 1rem/1.2 var(--f-body);
-      color: var(--text); background: transparent;
-    }
-    .actions a.primary { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg); }
-    .actions a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    a { color: var(--cyan); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-    h2 {
-      font: 600 1rem/1.3 var(--f-disp);
-      letter-spacing: .04em; text-transform: uppercase;
-      color: var(--text); border-bottom: 1.5px solid var(--line);
-      margin: 1.75rem auto .6rem; padding-bottom: .3rem; position: relative;
-    }
-    h2::before { content: ""; position: absolute; left: 0; bottom: -1.5px; width: 2.5rem; height: 3px; background: var(--amber); }
-    h3 { font: 600 1.0625rem/1.35 var(--f-disp); margin: .9rem 0 0; color: var(--text); }
-    .row { display: flex; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; align-items: baseline; }
-    .row > span { font: 500 .9375rem/1.4 var(--f-mono); color: var(--muted); }
-    .muted { color: var(--muted); font-size: 1rem; word-break: break-word; }
-    ul { margin: .35rem 0 .6rem; padding-left: 1.2rem; }
-    li { margin: .25rem 0; }
-    li::marker { color: var(--line); }
-    p { margin: .35rem auto; }
-    main p, main li { max-width: 34em; }
-    strong { font-weight: 700; }
-    .note {
-      font: 1rem/1.5 var(--f-body); color: var(--text);
-      background: var(--panel); border: 1px solid var(--wire); border-left: 4px solid var(--amber);
-      padding: .75rem 1rem; margin: 0 auto 1rem;
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
-    @media print {
-      :root, [data-theme] { color-scheme: light; --page:#fff; --sheet:#fff; --panel:#fff; --line:#1a3d6b; --wire:#9fb3cc; --text:#000; --muted:#222; --cyan:#0a3a75; --amber:#7a3a00; --g:transparent; }
-      @page { margin: .5in; }
-      body { padding: 0; background: #fff; font-size: 11pt; line-height: 1.45; }
-      main { max-width: none; padding: 0; border: 0; outline: 0; }
-      main > * { max-width: none; }
-      main p, main li { max-width: none; }
-      .mark { height: 36px; min-width: 36px; font-size: 12pt; margin-bottom: .5rem; }
-      h1 { font-size: 20pt; }
-      .sub { font-size: 12pt; }
-      .meta, .muted, .row > span { font-size: 10pt; }
-      h2 { font-size: 10.5pt; margin-top: 1rem; }
-      h3 { font-size: 11pt; }
-      .job { break-inside: avoid; }
-      h2, h3 { break-after: avoid; }
-      .actions, .note { display: none; }
-      a { color: #000; }
+    @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+    @media print{
+      @page{margin:.5in}
+      :root{--ivory:#fff;--paper:#fff;--ink:#000;--ink-2:#111;--muted:#333;--copper:#000;--copper-deep:#000;--copper-light:#000;--line:#bbb;--line-2:#888;--dark:#fff;--sh:none}
+      body{padding:0;background:#fff;font-size:10.5pt;line-height:1.42}
+      .sheet{max-width:none;border:0;border-radius:0;box-shadow:none}
+      .banner{background:#fff!important;color:#000!important;padding:0 0 8pt}
+      .banner::before{display:none}
+      .mark{display:none}
+      .kind{color:#000;font-size:9pt}
+      h1{color:#000;font-size:22pt}
+      h1 em{display:inline;font-style:inherit;font-family:var(--f-sans);font-weight:600;font-size:1em;letter-spacing:inherit}
+      .sub{color:#000;font-size:11.5pt;margin-top:4pt}
+      .meta{color:#222;font-size:9.5pt}
+      .meta a{color:#000}
+      .bar,.actions,.note{display:none!important}
+      .content{padding:0}
+      h2{margin:12pt 0 4pt;padding-top:5pt;font-size:11pt;break-after:avoid}
+      h2::before{display:none}
+      h3{font-size:11pt;margin-top:6pt;break-after:avoid}
+      .row > span{font-size:9pt;color:#222}
+      .muted{font-size:9.5pt;color:#222}
+      p,ul{max-inline-size:none}
+      li{margin:.1rem 0}
+      a{color:#000;text-decoration:none}
+      .job{break-inside:avoid}
     }
   </style>
 </head>
 <body>
-<main id="main">
-  <span class="mark" aria-hidden="true">MAK</span>
-  <h1>Mahmoud Al Kurdi</h1>
-  <p class="sub">Junior Security Analyst &middot; IT Support / Service Desk</p>
-  <p class="meta">Charlotte, NC (U.S. citizen; open to on-site, hybrid or remote) &middot; <a href="mailto:kurdi.michael.it@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/mahmoud-al-kurdi-it/">LinkedIn</a> &middot; <a href="https://github.com/KM-it-ops">GitHub</a> &middot; <a href="https://km-security-portfolio.vercel.app">Interactive demos</a></p>
-  <p class="note">This is the browser-readable resume. Prefer a file? Download the <strong>SOC Analyst PDF</strong> (2 pages) or the <strong>IT Support PDF</strong> (1 page).</p>
-  <p class="actions">
-    <a class="primary" href="./Mahmoud_Al_Kurdi_Resume.pdf" download="Mahmoud_Al_Kurdi_Resume.pdf">Download SOC PDF</a>
-    <a href="./Mahmoud_Al_Kurdi_Resume_IT_Support.pdf" download="Mahmoud_Al_Kurdi_Resume_IT_Support.pdf">Download IT Support PDF</a>
-    <a href="./Mahmoud_Al_Kurdi_Resume_IT_Support.pdf">Open IT Support PDF</a>
-    <a href="./">Back to portfolio</a>
-  </p>
-  <h2>Summary</h2><p>CompTIA Security+ certified cybersecurity graduate (B.S. Information Technologies, Cybersecurity concentration, Summa Cum Laude, 3.96 GPA) with eight years of FAA/CBP-regulated aviation operations experience in identity validation, access control, and inspection-ready documentation. Built and documented public Python projects in log anomaly detection, phishing classification, and vulnerability management. Seeking a Tier-1 SOC / junior security analyst role in Charlotte, NC or remote.</p>
-  <h2>Skills</h2>
-  <p><strong>Security operations:</strong> alert triage; log analysis; incident documentation and escalation; detection rules (Python); MITRE ATT&amp;CK mapping; NIST SP 800-61; ISO/IEC 27035; CIS Controls; IAM</p>
-  <p><strong>Tools:</strong> Python (pandas, scikit-learn, pytest), Bash, PowerShell, Nmap, Flask, SQLite, MySQL, SQL, Git, TypeScript, Tauri, Postgres</p>
-  <p><strong>Systems and networking:</strong> Windows 10/11, Linux, TCP/IP, DNS, HTTP/S, DHCP, VLANs, WLAN; GNS3 (Windows GPO hardening); Cisco Packet Tracer</p>
-  <p><strong>Regulated operations:</strong> identity validation; access control; dangerous-goods and security discrepancy reporting; inspection-ready documentation to FAA, OSHA, IATA and CBP standards</p>
-  <p><strong>Languages:</strong> English and Arabic (native/bilingual)</p>
-  <h2>Projects</h2>
-  <div class="job"><div class="row"><h3>Security Log Anomaly Detection</h3><span>Python, pandas</span></div><p class="muted"><a href="https://github.com/KM-it-ops/security-log-anomaly-detection">github.com/KM-it-ops/security-log-anomaly-detection</a></p><ul><li>Built rule-based and statistical detection for brute force, port scans, off-hours file access, and privilege escalation; writes severity-ranked JSON alerts for downstream use.</li><li>Verified on a committed synthetic run: 794 events produced 10 alerts and detected every planted attack scenario; limits documented in the repo.</li></ul></div>
-  <div class="job"><div class="row"><h3>Phishing Email Classifier</h3><span>Python, scikit-learn</span></div><p class="muted"><a href="https://github.com/KM-it-ops/phishing-email-classifier">github.com/KM-it-ops/phishing-email-classifier</a></p><ul><li>Random Forest on TF-IDF plus URL, urgency, and PII features; 400-email synthetic dataset; 5-fold cross-validation F1 0.997 (synthetic-data limits documented).</li></ul></div>
-  <div class="job"><div class="row"><h3>SniffOutPro</h3><span>TypeScript, Tauri, Postgres, Nmap</span></div><p class="muted"><a href="https://github.com/KM-it-ops/Sniffoutpro">github.com/KM-it-ops/Sniffoutpro</a></p><ul><li>Local, authorized vulnerability-assessment app (own machine or built-in lab sample); test suite + CI with scan-engine coverage floors (85% lines / 80% branches); never exploits a target.</li></ul></div>
-  <div class="job"><div class="row"><h3>VulnTrack</h3><span>Python, Flask, SQLite</span></div><p class="muted"><a href="https://github.com/KM-it-ops/Vulnerability-Management-Mini-Program">github.com/KM-it-ops/Vulnerability-Management-Mini-Program</a></p><ul><li>Vulnerability tracker with severity KPIs, status workflow, and REST API; single-user scale, readable end to end.</li></ul></div>
-  <div class="job"><div class="row"><h3>ATT&amp;CKLens Benchmark</h3><span>Python, MITRE ATT&amp;CK</span></div><p class="muted"><a href="https://github.com/KM-it-ops/AgentForge-ATT-CKLens-Benchmark">github.com/KM-it-ops/AgentForge-ATT-CKLens-Benchmark</a></p><ul><li>Benchmark of AI coding agents building the same defensive ATT&amp;CK-mapping tool under identical specs: acceptance tests, prompt-injection challenges, a rubric, and published raw outputs plus report.</li></ul></div>
-  <p class="muted">Also public: Proofhouse (local Python CLI on PyPI; 14 AI providers; spending limits) and a cross-framework Incident Response Playbook library (NIST SP 800-61 r2, ISO/IEC 27035).</p>
-  <p><strong>Hands-on labs (SNHU):</strong> Windows GPO hardening in GNS3 (six endpoint restrictions with policy path and registry key); Packet Tracer network troubleshooting (dropped ping, retest, VLAN/DHCP/WLAN/ASA); MySQL schema from ERD; CIS Controls and HIPAA-aligned SLA brief; threat modeling; cloud BCDR plan with RTO/RPO.</p>
-  <h2>Experience</h2>
-  <div class="job"><div class="row"><h3>Delivery Associate</h3><span>Nov 2026 – Present</span></div><p class="muted">Shipping Happens Inc. (Amazon DSP), Charlotte, NC</p><ul><li>Deliver packages on a high-tempo Amazon DSP route with hard time windows; prioritize stops and resolve customer and access exceptions.</li><li>Use handheld scanning and navigation devices daily for delivery completion.</li></ul></div>
-  <div class="job"><div class="row"><h3>Delivery Associate</h3><span>Jun 2025 – Aug 2026</span></div><p class="muted">Fossa Logistics LLC (Amazon DSP), Charlotte, NC</p><ul><li>Delivered packages on a high-tempo route with hard time windows; prioritized stops and resolved customer and access exceptions independently.</li><li>Provided informal tech support to 7 fellow drivers: walked one through an electric-van troubleshooting reset by phone, fixed another's intermittent cellular signal loss, and found what was draining a third phone's battery.</li></ul></div>
-  <div class="job"><div class="row"><h3>Rural Carrier Associate</h3><span>Jun 2024 – Jun 2025</span></div><p class="muted">USPS, Kannapolis, NC</p><ul><li>Learned 8 of the office's 15 routes (one required); delivered multiple routes start to finish on many days.</li><li>Handled certified documentation, priority packages, and sensitive materials on time-critical routes using handheld scanning and navigation devices.</li></ul></div>
-  <div class="job"><div class="row"><h3>Crew Chief, Fleet Service Agent</h3><span>Mar 2015 – Nov 2023</span></div><p class="muted">American Airlines, Charlotte, NC</p><ul><li>Promoted from Ramp Agent (2015) to Crew Chief in 2017; led a rotating team of 3–9 ramp agents for six years, handling 3.5 flights per 8-hour shift on average (up to 5), including weekly charter flights for a professional football team in season.</li><li>Cleared by U.S. Customs and Border Protection to handle live international inbound and outbound flights; validated identity and controlled access to aircraft and ramp areas daily.</li><li>Caught security and dangerous-goods discrepancies on international flights; documented and escalated per policy, including contacting ATC, FAA, or law enforcement when required.</li><li>Used a handheld terminal to clear security checks, plan weight-and-balance trip sheets, process dangerous-goods clearances, track luggage, and enter flight-crew warnings.</li><li>Wrote inspection-ready records under FAA, OSHA, IATA and CBP requirements; completed recurrent incident-response, safety, and security training.</li></ul></div>
-  <h2>Education</h2>
-  <div class="job"><div class="row"><h3>B.S. Information Technologies, Cybersecurity</h3><span>Jan 2026</span></div><p class="muted">Southern New Hampshire University</p><p>Conferred Jan 2026 (completed Dec 2025) · Summa Cum Laude · 3.96 GPA · Alpha Sigma Lambda</p></div>
-  <h2>Certifications</h2>
-  <p><strong>CompTIA Security+ CE (SY0-701)</strong> &mdash; Issued Jan 2025 · valid through Jan 2028</p>
-  <p><strong>American Airlines D1 Certification</strong> &mdash; Crew Chief and Weight-and-Balance · 2017–Nov 2023</p>
-  <h2>Languages</h2><p><strong>English</strong> (native/bilingual) &middot; <strong>Arabic</strong> (native/bilingual)</p>
+<main class="sheet" id="main">
+  <header class="banner">
+    <div class="top"><span class="mark" aria-hidden="true">MAK</span><span class="kind">Resume · SOC Analyst &amp; IT Support</span></div>
+    <h1>Mahmoud <em>Al Kurdi</em></h1>
+    <p class="sub">Junior Security Analyst &middot; IT Support / Service Desk</p>
+    <p class="meta">Charlotte, NC (U.S. citizen; open to on-site, hybrid or remote) <span class="sep">&middot;</span> <a href="mailto:kurdi.michael.it@gmail.com">Email</a> <span class="sep">&middot;</span> <a href="https://www.linkedin.com/in/mahmoud-al-kurdi-it/">LinkedIn</a> <span class="sep">&middot;</span> <a href="https://github.com/KM-it-ops">GitHub</a> <span class="sep">&middot;</span> <a href="https://km-security-portfolio.vercel.app">Interactive demos</a></p>
+  </header>
+
+  <div class="bar">
+    <div class="actions">
+      <a class="primary" href="./Mahmoud_Al_Kurdi_Resume.pdf" download="Mahmoud_Al_Kurdi_Resume.pdf">Download SOC PDF</a>
+      <a href="./Mahmoud_Al_Kurdi_Resume_IT_Support.pdf" download="Mahmoud_Al_Kurdi_Resume_IT_Support.pdf">Download IT Support PDF</a>
+      <a href="./Mahmoud_Al_Kurdi_Resume_IT_Support.pdf">Open IT Support PDF</a>
+      <a class="quiet" href="./">&larr; Back to portfolio</a>
+    </div>
+    <p class="note">This is the browser-readable resume. Prefer a file? Download the <strong>SOC Analyst PDF</strong> (2 pages) or the <strong>IT Support PDF</strong> (1 page).</p>
+  </div>
+
+  <div class="content">
+    <h2>Summary</h2><p>CompTIA Security+ certified cybersecurity graduate (B.S. Information Technologies, Cybersecurity concentration, Summa Cum Laude, 3.96 GPA) with eight years of FAA/CBP-regulated aviation operations experience in identity validation, access control, and inspection-ready documentation. Built and documented public Python projects in log anomaly detection, phishing classification, and vulnerability management. Seeking a Tier-1 SOC / junior security analyst role in Charlotte, NC or remote.</p>
+    <h2>Skills</h2>
+    <p><strong>Security operations:</strong> alert triage; log analysis; incident documentation and escalation; detection rules (Python); MITRE ATT&amp;CK mapping; NIST SP 800-61; ISO/IEC 27035; CIS Controls; IAM</p>
+    <p><strong>Tools:</strong> Python (pandas, scikit-learn, pytest), Bash, PowerShell, Nmap, Flask, SQLite, MySQL, SQL, Git, TypeScript, Tauri, Postgres</p>
+    <p><strong>Systems and networking:</strong> Windows 10/11, Linux, TCP/IP, DNS, HTTP/S, DHCP, VLANs, WLAN; GNS3 (Windows GPO hardening); Cisco Packet Tracer</p>
+    <p><strong>Regulated operations:</strong> identity validation; access control; dangerous-goods and security discrepancy reporting; inspection-ready documentation to FAA, OSHA, IATA and CBP standards</p>
+    <p><strong>Languages:</strong> English and Arabic (native/bilingual)</p>
+    <h2>Projects</h2>
+    <div class="job"><div class="row"><h3>Security Log Anomaly Detection</h3><span>Python, pandas</span></div><p class="muted"><a href="https://github.com/KM-it-ops/security-log-anomaly-detection">github.com/KM-it-ops/security-log-anomaly-detection</a></p><ul><li>Built rule-based and statistical detection for brute force, port scans, off-hours file access, and privilege escalation; writes severity-ranked JSON alerts for downstream use.</li><li>Verified on a committed synthetic run: 794 events produced 10 alerts and detected every planted attack scenario; limits documented in the repo.</li></ul></div>
+    <div class="job"><div class="row"><h3>Phishing Email Classifier</h3><span>Python, scikit-learn</span></div><p class="muted"><a href="https://github.com/KM-it-ops/phishing-email-classifier">github.com/KM-it-ops/phishing-email-classifier</a></p><ul><li>Random Forest on TF-IDF plus URL, urgency, and PII features; 400-email synthetic dataset; 5-fold cross-validation F1 0.997 (synthetic-data limits documented).</li></ul></div>
+    <div class="job"><div class="row"><h3>SniffOutPro</h3><span>TypeScript, Tauri, Postgres, Nmap</span></div><p class="muted"><a href="https://github.com/KM-it-ops/Sniffoutpro">github.com/KM-it-ops/Sniffoutpro</a></p><ul><li>Local, authorized vulnerability-assessment app (own machine or built-in lab sample); test suite + CI with scan-engine coverage floors (85% lines / 80% branches); never exploits a target.</li></ul></div>
+    <div class="job"><div class="row"><h3>VulnTrack</h3><span>Python, Flask, SQLite</span></div><p class="muted"><a href="https://github.com/KM-it-ops/Vulnerability-Management-Mini-Program">github.com/KM-it-ops/Vulnerability-Management-Mini-Program</a></p><ul><li>Vulnerability tracker with severity KPIs, status workflow, and REST API; single-user scale, readable end to end.</li></ul></div>
+    <div class="job"><div class="row"><h3>ATT&amp;CKLens Benchmark</h3><span>Python, MITRE ATT&amp;CK</span></div><p class="muted"><a href="https://github.com/KM-it-ops/AgentForge-ATT-CKLens-Benchmark">github.com/KM-it-ops/AgentForge-ATT-CKLens-Benchmark</a></p><ul><li>Benchmark of AI coding agents building the same defensive ATT&amp;CK-mapping tool under identical specs: acceptance tests, prompt-injection challenges, a rubric, and published raw outputs plus report.</li></ul></div>
+    <p class="muted">Also public: Proofhouse (local Python CLI on PyPI; 14 AI providers; spending limits) and a cross-framework Incident Response Playbook library (NIST SP 800-61 r2, ISO/IEC 27035).</p>
+    <p><strong>Hands-on labs (SNHU):</strong> Windows GPO hardening in GNS3 (six endpoint restrictions with policy path and registry key); Packet Tracer network troubleshooting (dropped ping, retest, VLAN/DHCP/WLAN/ASA); MySQL schema from ERD; CIS Controls and HIPAA-aligned SLA brief; threat modeling; cloud BCDR plan with RTO/RPO.</p>
+    <h2>Experience</h2>
+    <div class="job"><div class="row"><h3>Delivery Associate</h3><span>Nov 2026 – Present</span></div><p class="muted">Shipping Happens Inc. (Amazon DSP), Charlotte, NC</p><ul><li>Deliver packages on a high-tempo Amazon DSP route with hard time windows; prioritize stops and resolve customer and access exceptions.</li><li>Use handheld scanning and navigation devices daily for delivery completion.</li></ul></div>
+    <div class="job"><div class="row"><h3>Delivery Associate</h3><span>Jun 2025 – Aug 2026</span></div><p class="muted">Fossa Logistics LLC (Amazon DSP), Charlotte, NC</p><ul><li>Delivered packages on a high-tempo route with hard time windows; prioritized stops and resolved customer and access exceptions independently.</li><li>Provided informal tech support to 7 fellow drivers: walked one through an electric-van troubleshooting reset by phone, fixed another's intermittent cellular signal loss, and found what was draining a third phone's battery.</li></ul></div>
+    <div class="job"><div class="row"><h3>Rural Carrier Associate</h3><span>Jun 2024 – Jun 2025</span></div><p class="muted">USPS, Kannapolis, NC</p><ul><li>Learned 8 of the office's 15 routes (one required); delivered multiple routes start to finish on many days.</li><li>Handled certified documentation, priority packages, and sensitive materials on time-critical routes using handheld scanning and navigation devices.</li></ul></div>
+    <div class="job"><div class="row"><h3>Crew Chief, Fleet Service Agent</h3><span>Mar 2015 – Nov 2023</span></div><p class="muted">American Airlines, Charlotte, NC</p><ul><li>Promoted from Ramp Agent (2015) to Crew Chief in 2017; led a rotating team of 3–9 ramp agents for six years, handling 3.5 flights per 8-hour shift on average (up to 5), including weekly charter flights for a professional football team in season.</li><li>Cleared by U.S. Customs and Border Protection to handle live international inbound and outbound flights; validated identity and controlled access to aircraft and ramp areas daily.</li><li>Caught security and dangerous-goods discrepancies on international flights; documented and escalated per policy, including contacting ATC, FAA, or law enforcement when required.</li><li>Used a handheld terminal to clear security checks, plan weight-and-balance trip sheets, process dangerous-goods clearances, track luggage, and enter flight-crew warnings.</li><li>Wrote inspection-ready records under FAA, OSHA, IATA and CBP requirements; completed recurrent incident-response, safety, and security training.</li></ul></div>
+    <h2>Education</h2>
+    <div class="job"><div class="row"><h3>B.S. Information Technologies, Cybersecurity</h3><span>Jan 2026</span></div><p class="muted">Southern New Hampshire University</p><p>Conferred Jan 2026 (completed Dec 2025) · Summa Cum Laude · 3.96 GPA · Alpha Sigma Lambda</p></div>
+    <h2>Certifications</h2>
+    <p><strong>CompTIA Security+ CE (SY0-701)</strong> &mdash; Issued Jan 2025 · valid through Jan 2028</p>
+    <p><strong>American Airlines D1 Certification</strong> &mdash; Crew Chief and Weight-and-Balance · 2017–Nov 2023</p>
+    <h2>Languages</h2><p><strong>English</strong> (native/bilingual) &middot; <strong>Arabic</strong> (native/bilingual)</p>
+  </div>
 </main>
 </body>
 </html>

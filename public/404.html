@@ -3,36 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <title>404 · Sheet not in set · Mahmoud Al Kurdi</title>
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <title>Page not found · Mahmoud Al Kurdi</title>
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <style>
-      @font-face{font-family:"Unbounded";src:url("/fonts/unbounded.woff2") format("woff2");font-weight:200 900;font-display:swap}
-      @font-face{font-family:"Red Hat Text";src:url("/fonts/redhattext.woff2") format("woff2");font-weight:300 700;font-display:swap}
-      @font-face{font-family:"Roboto Mono";src:url("/fonts/robotomono.woff2") format("woff2");font-weight:100 700;font-display:swap}
-      :root{--page:#071B33;--sheet:#0B2747;--line:#7CC4F5;--text:#EEF5FF;--muted:#B4CBE6;--cyan:#7FD8FF;--amber:#FFC56B;--cta-bg:#FFC56B;--cta-fg:#071B33;--focus:#FFC56B;--g:rgba(124,196,245,.07)}
-      @media (prefers-color-scheme: light){:root{--page:#E4DECD;--sheet:#FBF7EC;--line:#2B66A8;--text:#0D2138;--muted:#33506F;--cyan:#0A4F99;--amber:#8A4500;--cta-bg:#0D3A6E;--cta-fg:#FFFFFF;--focus:#A84300;--g:rgba(43,102,168,.06)}}
+      @font-face{font-family:"Inter Tight";src:url("/fonts/inter-tight-normal.woff2") format("woff2");font-weight:400 700;font-display:swap}
+      @font-face{font-family:"Newsreader";font-style:italic;src:url("/fonts/newsreader-italic.woff2") format("woff2");font-weight:400 600;font-display:swap}
+      @font-face{font-family:"JetBrains Mono";src:url("/fonts/jetbrains-mono-normal.woff2") format("woff2");font-weight:400 600;font-display:swap}
       *{box-sizing:border-box}
-      body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--page);color:var(--text);font:400 1.0625rem/1.6 "Red Hat Text",system-ui,sans-serif}
-      .sheet{position:relative;width:min(100%,640px);padding:56px clamp(20px,5vw,48px) 40px;background:var(--sheet);border:1.5px solid var(--line);outline:1px solid var(--line);outline-offset:-10px;
-        background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px);background-size:24px 24px}
-      .tag{position:absolute;top:20px;left:clamp(20px,5vw,48px);margin:0;font:500 .8125rem/1 "Roboto Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
-      h1{font:700 clamp(2.5rem,1.5rem + 5vw,4.5rem)/1 "Unbounded","Arial Black",sans-serif;margin:.2em 0 .25em}
-      p{margin:0 0 1rem;max-width:52ch}
-      a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--cta-bg);color:var(--cta-fg);font:600 1rem "Red Hat Text",system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--cta-bg)}
-      a{color:var(--cyan)}
-      a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-      .lbl{font:500 .8125rem/1.35 "Roboto Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+      body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:#f4f0e6;color:#1a1813;font:400 1.06rem/1.55 "Newsreader",Georgia,serif;-webkit-font-smoothing:antialiased}
+      .card{position:relative;width:min(100%,40rem);background:#fffdf8;border:1px solid rgba(26,24,19,.16);border-radius:18px;box-shadow:0 2px 6px rgba(27,25,19,.07),0 20px 50px rgba(27,25,19,.12);overflow:hidden}
+      .band{position:relative;background:#0d1a2b url("/img/hero-wide.png") center 42%/cover no-repeat;color:#fbf6ea;padding:26px 32px 24px}
+      .band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,22,.84) 0%,rgba(7,13,22,.48) 62%,rgba(7,13,22,.14) 100%)}
+      .band>*{position:relative}
+      .top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+      .mark{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:8px;background:#fbf6ea;color:#1a1813;font:700 .78rem/1 "Inter Tight",sans-serif;letter-spacing:.02em}
+      .kind{font:600 .84rem/1.2 "Inter Tight",sans-serif;color:#ffb072}
+      .code{margin:0;font:600 clamp(4rem,14vw,6.4rem)/.9 "Inter Tight",system-ui,sans-serif;letter-spacing:-.05em;color:#fbf6ea}
+      .code em{font:italic 500 .52em/1 "Newsreader",Georgia,serif;letter-spacing:-.02em;margin-left:.25em}
+      .body{padding:26px 32px 30px}
+      h1{margin:0 0 .5rem;font:600 clamp(1.4rem,3.6vw,1.9rem)/1.1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+      p{margin:0 0 .7rem;color:#302c24;max-inline-size:46ch}
+      .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7em 1.15em;margin-top:.4rem;border-radius:8px;background:#1a1813;color:#f4f0e6;font:600 .96rem/1.15 "Inter Tight",sans-serif;letter-spacing:-.01em;text-decoration:none;transition:background-color .15s ease,transform .15s ease}
+      .btn:hover{background:#0e0c09;color:#fff;transform:translateY(-1px)}
+      .btn:focus-visible{outline:2px solid #1a1813;outline-offset:3px}
+      .foot{margin:1.3rem 0 0;font:500 .78rem/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#545048}
+      @media (max-width:560px){.band{background-image:url("/img/hero-phone.png");background-position:center 30%;padding:22px 22px 20px}.body{padding:22px}}
     </style>
   </head>
   <body>
-    <main class="sheet">
-      <p class="tag">Sheet 404 · Not in set</p>
-      <h1>404</h1>
-      <p>This page is not part of the drawing set.</p>
-      <p><a class="btn" href="/">Back to the cover sheet</a></p>
-      <p class="lbl">Mahmoud Al Kurdi · Charlotte, NC · Remote</p>
+    <main class="card">
+      <div class="band">
+        <div class="top"><span class="mark" aria-hidden="true">MAK</span><span class="kind">Not in the dossier</span></div>
+        <p class="code">404 <em>page not found</em></p>
+      </div>
+      <div class="body">
+        <h1>This address isn't in the dossier.</h1>
+        <p>The link may have changed or have a typo. All five sheets — cover, skills, projects, labs, path — are on the cover page.</p>
+        <p><a class="btn" href="/">Back to the cover &rarr;</a></p>
+        <p class="foot">Mahmoud Al Kurdi · Charlotte, NC · Remote</p>
+      </div>
     </main>
   </body>
 </html>
