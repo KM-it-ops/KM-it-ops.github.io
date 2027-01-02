@@ -41,10 +41,24 @@ passes of ink make a picture".)
   used in the footer.
 - OG card: `scripts/og/og-card-blueprint.html` → `public/og-card-blueprint.png` (1200×630; same hero + portrait).
 - Profile banner: `scripts/og/profile-banner.html` → `profile-repo/assets/profile-banner.png` (1500×500).
-- Case-file furniture: sheet tabs (`.folio`), ghost folio numerals per sheet, fixed paper grain
-  (`body::after`), quiet stamp strip under the cover (`.strip`/`.stamp` — three stamps: Security+ ce, degree, eight
-years of regulated ops), "Public repo" stamps on project cards, "Coursework lab" stamp on Detail A,
-  drop cap on Sheet 05, dark finale contact band.
+- Visual layer (2 Jan 2027, replacing the earlier stamp strip and text-first tiles):
+  - Cover credentials panel: portrait + drawn **seal** (Security+) and **3.96/4.00 ring** tokens with one-line
+    captions, then the languages line. No wordy credential table.
+  - Skills: each band item carries a 24px line **glyph** (`Glyph` in `Blueprint.tsx`): terminal, radar, nodes,
+    shield-check, database, document, ID card, target, cloud.
+  - Projects: six **data-inked thumbnails** (`Thumb`), one per repo, in a 2-column card grid: 794-event dot
+    field → 10 alerts; F1 0.997 arc gauge; severity-KPI workflow rows; 85/80% coverage bars; one-spec → agents
+    → tests/rubric/reports pipeline; describe→build→score→revise loop. Every figure/label comes from the
+    project's line in `content.ts`; no invented results.
+  - Labs: **topology diagram** (`Topology`) redrawn from the CYB-210 text — static LAN group (PC1_Marketing /
+    PC3_Marketing / Printer), dropped-ping retest badge, Guest WLAN · DHCP, Access switch on VLANs 35/65/99
+    with admin-down port, ASA adjacency. Detail grid: Problem + Method left; diagram + Evidence / Result /
+    Hire signal trio right.
+  - Path: target + toolkit glyphs on What I want / What I bring; drop cap on the first paragraph; scaled
+    timeline unchanged.
+  - Kept quiet: ghost folio numerals per sheet, fixed paper grain (`body::after`), dark finale contact band
+    with glass form, MAK arch wordmark in the footer. Sheet-tab chips (`.folio`), the stamp strip and the
+    "Public repo"/"Coursework lab" stamps were removed to cut label noise.
 - Standalone surfaces: `public/resume.html` and `public/404.html` carry their own copy of the tokens.
 
 ## Tokens
