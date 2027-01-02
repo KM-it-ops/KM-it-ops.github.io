@@ -111,7 +111,7 @@ Every claim maps to a course write-up, a credential, or a public repo. Skills ar
 
 ## Resume
 
-`/resume.html` (browser-readable, print-friendly, Dossier styling). Two tailored PDFs: `/Mahmoud_Al_Kurdi_Resume.pdf` (SOC Analyst, 2 pages) and `/Mahmoud_Al_Kurdi_Resume_IT_Support.pdf` (IT Support / Service Desk, 1 page). The browser resume may show a contact email; the portfolio itself keeps the Web3Forms form only.
+`/resume.html` (browser-readable, print-friendly, Dossier styling). Two tailored PDFs: `/Mahmoud_Al_Kurdi_Resume.pdf` (SOC Analyst, 2 pages) and `/Mahmoud_Al_Kurdi_Resume_IT_Support.pdf` (IT Support / Service Desk, 1 page). No public inbox anywhere on the site (web pages): the browser resume links to the portfolio form instead of an email address; the Word-exported PDFs are outside the repo.
 
 ---
 

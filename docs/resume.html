@@ -58,6 +58,9 @@
     .actions a.quiet{border-color:transparent;color:var(--copper-deep);padding-inline:.5em}
     .actions a.quiet:hover{background:transparent;text-decoration:underline}
     .note{margin:0;flex:1 1 16rem;font:italic 400 .94rem/1.45 var(--f-serif);color:var(--muted)}
+    .stamp{display:inline-flex;flex-direction:column;gap:.12rem;margin-left:auto;padding:.42rem .7rem .38rem;border:1.5px solid var(--copper-light);border-radius:6px;outline:1px solid var(--copper-light);outline-offset:3px;color:var(--copper-light);transform:rotate(2.4deg)}
+    .stamp b{font:600 .84rem/1.1 var(--f-sans);letter-spacing:-.01em}
+    .stamp span{font:400 .64rem/1 var(--f-mono);letter-spacing:.02em;color:#e9e1d0}
     .content{padding:clamp(20px,3.4vw,38px) clamp(20px,4vw,44px) clamp(24px,4vw,44px)}
     .content > :first-child{margin-top:0}
     h2{display:flex;align-items:center;gap:.55rem;margin:1.7rem 0 .55rem;padding-top:.85rem;border-top:1px solid var(--line-2);font:600 1.06rem/1.2 var(--f-sans);letter-spacing:-.015em;color:var(--ink)}
@@ -76,6 +79,7 @@
     .job:last-child{margin-bottom:0}
     .job p{margin:.15rem 0}
     @media (max-width:560px){
+      .stamp{margin-left:0}
       .banner{background-image:url("./img/hero-phone.png");background-position:center 30%}
       .row > span{white-space:normal}
     }
@@ -87,7 +91,7 @@
       .sheet{max-width:none;border:0;border-radius:0;box-shadow:none}
       .banner{background:#fff!important;color:#000!important;padding:0 0 8pt}
       .banner::before{display:none}
-      .mark{display:none}
+      .mark,.stamp{display:none}
       .kind{color:#000;font-size:9pt}
       h1{color:#000;font-size:22pt}
       h1 em{display:inline;font-style:inherit;font-family:var(--f-sans);font-weight:600;font-size:1em;letter-spacing:inherit}
@@ -111,10 +115,10 @@
 <body>
 <main class="sheet" id="main">
   <header class="banner">
-    <div class="top"><span class="mark" aria-hidden="true">MAK</span><span class="kind">Resume · SOC Analyst &amp; IT Support</span></div>
+    <div class="top"><span class="mark" aria-hidden="true">MAK</span><span class="kind">Resume · SOC Analyst &amp; IT Support</span><span class="stamp" aria-hidden="true"><b>CompTIA Security+ ce</b><span>SY0-701</span></span></div>
     <h1>Mahmoud <em>Al Kurdi</em></h1>
     <p class="sub">Junior Security Analyst &middot; IT Support / Service Desk</p>
-    <p class="meta">Charlotte, NC (U.S. citizen; open to on-site, hybrid or remote) <span class="sep">&middot;</span> <a href="mailto:kurdi.michael.it@gmail.com">Email</a> <span class="sep">&middot;</span> <a href="https://www.linkedin.com/in/mahmoud-al-kurdi-it/">LinkedIn</a> <span class="sep">&middot;</span> <a href="https://github.com/KM-it-ops">GitHub</a> <span class="sep">&middot;</span> <a href="https://km-security-portfolio.vercel.app">Interactive demos</a></p>
+    <p class="meta">Charlotte, NC (U.S. citizen; open to on-site, hybrid or remote) <span class="sep">&middot;</span> <a href="https://km-it-ops.github.io/#contact">Message via the form</a> <span class="sep">&middot;</span> <a href="https://www.linkedin.com/in/mahmoud-al-kurdi-it/">LinkedIn</a> <span class="sep">&middot;</span> <a href="https://github.com/KM-it-ops">GitHub</a> <span class="sep">&middot;</span> <a href="https://km-security-portfolio.vercel.app">Interactive demos</a></p>
   </header>
 
   <div class="bar">
@@ -124,7 +128,7 @@
       <a href="./Mahmoud_Al_Kurdi_Resume_IT_Support.pdf">Open IT Support PDF</a>
       <a class="quiet" href="./">&larr; Back to portfolio</a>
     </div>
-    <p class="note">This is the browser-readable resume. Prefer a file? Download the <strong>SOC Analyst PDF</strong> (2 pages) or the <strong>IT Support PDF</strong> (1 page).</p>
+    <p class="note">This is the browser-readable resume. Prefer a file? Download the <strong>SOC Analyst PDF</strong> (2 pages) or the <strong>IT Support PDF</strong> (1 page). No public inbox: the portfolio form reaches me directly.</p>
   </div>
 
   <div class="content">

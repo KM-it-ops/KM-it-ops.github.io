@@ -31,6 +31,46 @@ const RESUME_HREF = RESUME_PDF.startsWith('/') ? `.${RESUME_PDF}` : RESUME_PDF
 const PORTRAIT_SRC = './img/portrait-ink.webp'
 const PORTRAIT_ALT = `${PERSON.name} in a navy suit, printed in two inks`
 
+/* The Dossier v2 — evidence stamps under the cover. Every line is a credential claim from content.ts / BRIEF. */
+const STAMPS = [
+  { b: CREDENTIALS.secPlus, s: 'Valid through Jan 7, 2028' },
+  { b: 'B.S. IT · Cybersecurity', s: 'SNHU · 3.96 GPA · Summa Cum Laude' },
+  { b: 'CBP-cleared', s: 'live international flights' },
+  { b: '8 years regulated ops', s: 'FAA · OSHA · IATA · CBP' },
+  { b: PERSON.city, s: 'Remote welcome' },
+] as const
+const STAMP_TILT = ['-2.2deg', '1.4deg', '-1.2deg', '2deg', '-1.6deg']
+
+function StampStrip() {
+  return (
+    <aside className="strip" aria-label="Credentials at a glance">
+      <div className="wrap strip-in">
+        {STAMPS.map((x, i) => (
+          <p key={x.b} className="stamp" style={{ ['--r' as string]: STAMP_TILT[i] }}>
+            <b>{x.b}</b>
+            <span>{x.s}</span>
+          </p>
+        ))}
+      </div>
+    </aside>
+  )
+}
+
+/* Drawn MAK wordmark (Taste Skill sign.mjs, 'arch' cut). */
+function ArchMark(props: { className?: string }) {
+  return (
+    <svg className={props.className} viewBox="0 0 286.18 110" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeWidth="6.75" strokeLinejoin="round">
+        <g transform="matrix(1 0 0 1 6.38 5)">
+          <g><path d="M0 100V2L49 95L98 2V100" /></g>
+          <g transform="translate(114.76 0)"><path d="M0 100V36 C0 16 15 1 35 1 C55 1 70 16 70 36 V100 M0 59H70" /></g>
+          <g transform="translate(201.43 0)"><path d="M0 0V100 M68 0L0 67 M30 38L72 100" /></g>
+        </g>
+      </g>
+    </svg>
+  )
+}
+
 function Sheet(props: { no: string; name: string; labelledBy: string; tone?: 'alt' | 'dark' | 'plain'; id?: string; children: ReactNode }) {
   return (
     <section
@@ -48,10 +88,10 @@ function Sheet(props: { no: string; name: string; labelledBy: string; tone?: 'al
 function Cta({ message = true }: { message?: boolean }) {
   return (
     <div className="cta">
-      <a className="btn btn-ink" href={RESUME_HREF}>{RESUME_LABEL}</a>
-      {message ? <a className="btn btn-outline" href={MESSAGE_HREF}>Message</a> : null}
-      <a className="btn btn-outline" href={PERSON.github}>GitHub</a>
-      <a className="btn btn-outline" href={PERSON.linkedin}>LinkedIn</a>
+      <a className="btn btn-cream" href={RESUME_HREF}>{RESUME_LABEL}</a>
+      {message ? <a className="btn btn-line" href={MESSAGE_HREF}>Message</a> : null}
+      <a className="btn btn-line" href={PERSON.github}>GitHub</a>
+      <a className="btn btn-line" href={PERSON.linkedin}>LinkedIn</a>
     </div>
   )
 }
@@ -62,6 +102,7 @@ function Cover() {
       <div className="cover-hero">
         <div className="wrap hero-grid">
           <div className="hero-copy rv">
+            <p className="folio folio--onDark">Sheet 01 · Cover</p>
             <h1 id="h-name" className="hero-name">Mahmoud <em>Al Kurdi</em></h1>
             <p className="hero-role">{PERSON.role}</p>
             <p className="hero-meta"><span className="dot" aria-hidden="true" />{PERSON.available}<span className="sep" aria-hidden="true">·</span>{where}</p>
@@ -107,6 +148,7 @@ function Skills() {
   return (
     <Sheet no="02" name="Skills" labelledBy="h-schem" tone="alt">
       <div className="wrap">
+        <p className="folio rv">Sheet 02 · Skills</p>
         <header className="sec-head rv">
           <h2 id="h-schem">Skills, with receipts</h2>
           <p className="lede">{ETHOS}</p>
@@ -146,6 +188,7 @@ function Projects() {
   return (
     <Sheet no="03" name="Projects" labelledBy="h-asm">
       <div className="wrap">
+        <p className="folio rv">Sheet 03 · Projects</p>
         <header className="sec-head rv">
           <h2 id="h-asm">Projects</h2>
           <p className="lede">Five security projects you can clone and run, plus engineering, reference, and client work.</p>
@@ -153,6 +196,7 @@ function Projects() {
         <ol className="proj-grid">
           {PARTS.map((x) => (
             <li key={x.p.id} className={`proj rv${x.start ? ' proj--start' : ''}`}>
+              <span className="proj-stamp" aria-hidden="true">Public repo</span>
               <p className="proj-meta">
                 <span className="pno">{x.no}</span>
                 <span className="ptag">{x.p.tag}{x.start ? ' · Start here' : ''}</span>
@@ -180,14 +224,18 @@ function Details() {
   return (
     <Sheet no="04" name="Labs" labelledBy="h-det" tone="alt">
       <div className="wrap">
+        <p className="folio rv">Sheet 04 · Labs</p>
         <header className="sec-head rv">
           <h2 id="h-det">Detail A: case file {a.course}</h2>
           <p className="lede">One coursework lab, written up end to end: the problem, the method, the evidence, and the result.</p>
         </header>
         <article className="detail rv" id="detail-a" aria-labelledby="h-case">
           <header className="detail-h">
-            <p className="detail-meta">{a.course} · Best for: {a.bestFor} · Coursework lab</p>
-            <h3 id="h-case">{a.name}</h3>
+            <div>
+              <p className="detail-meta">{a.course} · Best for: {a.bestFor}</p>
+              <h3 id="h-case">{a.name}</h3>
+            </div>
+            <span className="stamp stamp--ink" aria-hidden="true"><b>Coursework lab</b><span>{a.course}</span></span>
           </header>
           <div className="detail-grid">
             <section className="dg dg-prob"><h4>Problem</h4><p>{a.problem}</p></section>
@@ -238,6 +286,7 @@ function Path() {
   return (
     <Sheet no="05" name="Path" labelledBy="h-path">
       <div className="wrap">
+        <p className="folio rv">Sheet 05 · Path</p>
         <header className="sec-head rv"><h2 id="h-path">{THROUGHLINE.title}</h2></header>
         <div className="path-grid">
           <div className="through rv">{THROUGHLINE.body.map((p) => <p key={p}>{p}</p>)}</div>
@@ -286,7 +335,7 @@ function Path() {
             <label className="bp-field"><span>Your email</span><input type="email" name="email" required maxLength={200} autoComplete="email" /></label>
             <label className="bp-field bp-wide"><span>Message</span><textarea name="message" required rows={5} maxLength={4000} /></label>
             <div className="bp-foot">
-              <button type="submit" className="btn btn-ink">Send message</button>
+              <button type="submit" className="btn btn-cream">Send message</button>
               <p id="bp-form-status" className="bp-status" role="status" aria-live="polite" />
             </div>
           </form>
@@ -315,6 +364,7 @@ export default function Blueprint() {
       </header>
       <main id="main">
         <Cover />
+        <StampStrip />
         <Skills />
         <Projects />
         <Details />
@@ -322,7 +372,10 @@ export default function Blueprint() {
       </main>
       <footer className="foot">
         <div className="wrap foot-in">
-          <p>{fullName} · {where} · Sheet set 01–05</p>
+          <div className="foot-id">
+            <ArchMark className="arch" />
+            <p>{fullName} · {where} · Sheet set 01–05</p>
+          </div>
           <p className="foot-links"><a href="fonts/LICENSES.txt">Font licenses</a></p>
         </div>
       </footer>
