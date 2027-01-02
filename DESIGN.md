@@ -42,8 +42,9 @@ passes of ink make a picture".)
 - OG card: `scripts/og/og-card-blueprint.html` → `public/og-card-blueprint.png` (1200×630; same hero + portrait).
 - Profile banner: `scripts/og/profile-banner.html` → `profile-repo/assets/profile-banner.png` (1500×500).
 - Case-file furniture: sheet tabs (`.folio`), ghost folio numerals per sheet, fixed paper grain
-  (`body::after`), letterpress stamp strip under the cover (`.strip`/`.stamp`), "Public repo" stamps on
-  project cards, "Coursework lab" stamp on Detail A, drop cap on Sheet 05, dark finale contact band.
+  (`body::after`), quiet stamp strip under the cover (`.strip`/`.stamp` — three stamps: Security+ ce, degree, eight
+years of regulated ops), "Public repo" stamps on project cards, "Coursework lab" stamp on Detail A,
+  drop cap on Sheet 05, dark finale contact band.
 - Standalone surfaces: `public/resume.html` and `public/404.html` carry their own copy of the tokens.
 
 ## Tokens

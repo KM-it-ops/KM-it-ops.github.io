@@ -35,11 +35,9 @@ const PORTRAIT_ALT = `${PERSON.name} in a navy suit, printed in two inks`
 const STAMPS = [
   { b: CREDENTIALS.secPlus, s: 'Valid through Jan 7, 2028' },
   { b: 'B.S. IT · Cybersecurity', s: 'SNHU · 3.96 GPA · Summa Cum Laude' },
-  { b: 'CBP-cleared', s: 'live international flights' },
-  { b: '8 years regulated ops', s: 'FAA · OSHA · IATA · CBP' },
-  { b: PERSON.city, s: 'Remote welcome' },
+  { b: '8 years regulated ops', s: 'FAA · OSHA · IATA' },
 ] as const
-const STAMP_TILT = ['-2.2deg', '1.4deg', '-1.2deg', '2deg', '-1.6deg']
+const STAMP_TILT = ['-1.2deg', '0.9deg', '-0.8deg']
 
 function StampStrip() {
   return (

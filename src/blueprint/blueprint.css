@@ -144,11 +144,11 @@ html.js .sheet.in .rv{opacity:1;transform:none}
 
 /* ---------- evidence strip (letterpress stamps) ---------- */
 .strip{background:var(--ink);color:var(--d-ink);position:relative}
-.strip-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.85rem 1.05rem;padding-block:clamp(1.25rem,2.4vw,1.7rem)}
-.stamp{display:inline-flex;flex-direction:column;gap:.12rem;margin:0;padding:.45rem .72rem .4rem;border:1.5px solid currentColor;border-radius:7px;outline:1px solid currentColor;outline-offset:3px;transform:rotate(var(--r,0deg));color:var(--copper-light);background:transparent}
-.stamp b{font:600 .88rem/1.15 var(--f-sans);letter-spacing:-.01em}
-.stamp span{font:400 .63rem/1.2 var(--f-mono);letter-spacing:.015em;color:#e9e1d0}
-.stamp--ink{color:var(--copper-deep);flex:none}
+.strip-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem 1.35rem;padding-block:clamp(1.05rem,2vw,1.4rem)}
+.stamp{display:inline-flex;flex-direction:column;gap:.1rem;margin:0;padding:.42rem .7rem .38rem;border:1px solid currentColor;border-radius:7px;transform:rotate(var(--r,0deg));color:#e7b48d;background:transparent}
+.stamp b{font:600 .86rem/1.15 var(--f-sans);letter-spacing:-.01em}
+.stamp span{font:400 .62rem/1.2 var(--f-mono);letter-spacing:.015em;color:#c9c1af}
+.stamp--ink{color:var(--copper-deep);flex:none;border-width:1.5px;outline:1px solid currentColor;outline-offset:3px}
 .stamp--ink span{color:var(--muted)}
 
 /* ---------- skills: evidence bands ---------- */
